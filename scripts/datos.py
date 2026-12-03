@@ -44,7 +44,7 @@ ESTADOS_ADMITIDOS = {
     "ecologia": {"publicado"},
     "docencia": {"en-uso", "publicada", "desarrollo"},
     "herr-tabla-periodica-reactiva": {"en-uso", "publicada", "desarrollo"},
-    "herr-autodiagnostico-bienestar-salud": {"en-uso", "publicada", "desarrollo"},
+    "herr-cerro-vivo": {"en-uso", "publicada", "desarrollo"},
     "herr-vacunas-rebano": {"en-uso", "publicada", "desarrollo"},
 }
 PRODUCCION = {  # clave: (singular, plural, mínimo, máximo)

@@ -13,6 +13,13 @@ Publicado con GitHub Pages desde la rama `main`, raíz del repositorio: https://
 
 ## Dossier: agentes de IA y entrada a Herramientas de aula (rama `feat/aula-y-dossier-llm`, 2026-12-03)
 
+**Cambios del 2026-12-03 (respuestas de Benjamin a las preguntas de P63):** la página de agentes vive en `dossier/agentes/index.html`
+(`/dossier/agentes/`); `agentes/index.html` sólo redirige ahí, con `noindex` y `canonical`, para no romper enlaces ya compartidos. Sus rutas
+relativas suben dos niveles (`../../`). El hub se llama **Aula Recursos** (la dirección `aula-herramientas/` no cambia) y ya no es anónimo:
+lleva el nombre y la barra completa del sitio, así que el enlace va en los dos sentidos. En Docencia, la ficha del Autodiagnóstico de Bienestar
+y Salud (borrado del hub) se reemplaza por **El cerro vivo**; el marcador de estado pasa a `herr-cerro-vivo` en `datos/sitio.json` y
+`scripts/datos.py`. El resto de esta sección describe la versión anterior.
+
 - `agentes/index.html`: «Trabajo con agentes de IA», parte del dossier (no es un sitio aparte). Cinco fichas con la estructura de las
   secciones de la portada (riel con rótulo, título y estado; a la derecha la pregunta y una ficha Qué hice / Método / Resultado / Límites).
   Copia de `index.html` sólo las reglas de CSS que usa (paleta, tipografía, barra, riel, ficha y botón del tema): si cambian allá, cambiarlas
@@ -469,7 +476,7 @@ pseudo-elemento recortado con `clip-path` (`fb`/`fb2` hacia abajo). El texto de 
   `#D9555A`); los gráficos no tienen fondo propio. La franja de
   agentes (`--panel`) es tinta cálida `#231B1A` en los dos temas, con acento `#FF9A82`. Contrastes de texto
   ≥ 6,0:1 en claro y ≥ 6,6:1 en oscuro; el color de marca sólo marca, no es texto.
-- `autodiagnostico.webp` es un recorte (y `tabla-periodica.webp` lo fue hasta la versión realista, que usa `tabla-periodica-fig*.webp`) de las herramientas públicas de
+- `autodiagnostico.webp` fue un recorte hasta el 2026-12-03, cuando se borró con la herramienta (y `tabla-periodica.webp` lo fue hasta la versión realista, que usa `tabla-periodica-fig*.webp`) de las herramientas públicas de
   `aula-herramientas`, capturadas a 2x y recortadas para no incluir cabeceras con nombres de
   instituciones. Regenerar: captura a 2560×1720, `convert … -crop 1200x1000+680+370` y
   `-crop 1960x540+300+810 -resize 1400x`, calidad WebP 80.
