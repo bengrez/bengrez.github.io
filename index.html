@@ -126,6 +126,7 @@ h1{font-size:calc(clamp(2.3rem,2.5vw + 1rem,3.6rem)*(1 - var(--k)) + clamp(1.75r
 .acciones{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:calc(clamp(1.25rem,3vw,1.9rem)*(1 - var(--k)) + .9rem*var(--k));font-family:var(--display)}
 .btn{display:inline-block;padding:.7rem 1.15rem;border:1px solid var(--ink);border-radius:2px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;line-height:1.2}
 .btn.sec{background:none;color:var(--ink)}
+.ert{margin-block:1.5rem}.ert video{display:block;width:100%;max-width:34rem;height:auto;background:#141312}.ert figcaption{margin-top:.5rem}
 .bio-bloque .bio{margin-top:2.5rem;max-width:38rem}   /* 3-dic: texto que describe a Benjamin, entre «Escríbeme» y la línea de tiempo */
 .acciones .ent{align-self:center;display:inline-block;padding-block:.7rem;color:var(--ink);text-decoration-color:var(--accent);line-height:1.2}   /* 093: las dos entradas del dossier (agentes de IA y el hub) van como enlaces de texto junto al único botón */
 .btn:hover{text-decoration:underline;text-decoration-thickness:1px}
@@ -982,6 +983,10 @@ html:not(.fondo-vivo) body::after{content:"";position:fixed;inset:0;z-index:40;p
       <p class="problema">¿Un suelo minero degradado se recupera al devolverle microorganismos, o sólo lo parece?</p>
       <p class="nota">Lo medí en invernadero, con suelo de acopio de una mina de Western Australia. Con inóculo y nitrógeno el suelo respiró el doble, pero emergieron menos plántulas. Más actividad no fue recuperación. Lo que sí encontré fueron las <a href="https://doi.org/10.3389/fmicb.2019.01617">especies de bacterias que importan para la estabilidad del ecosistema</a>.</p>
       <p class="pie"><b>Datos publicados.</b> Análisis de correspondencia canónica, redibujado de la figura 6 de <a href="https://doi.org/10.3389/fmicb.2019.01617">Moreira-Grez et al. 2019</a> (CC BY 4.0).</p>
+      <figure class="ert">
+        <video src="ert-tc.mp4" poster="ert-tc-poster.webp" width="960" height="1212" autoplay muted loop playsinline preload="none" aria-label="Tomografía de resistividad eléctrica de dos macetas, una seca y una húmeda: seis cortes medidos arriba y un barrido tipo escáner que baja por el volumen interpolado."></video>
+        <figcaption class="pie"><b>Datos sin publicar, UWA 2020.</b> Tomografía de resistividad eléctrica en macetas: seis cortes medidos por maceta, invertidos con BERT, y un barrido 3D que los interpola en línea recta (entre cortes no hay medición). Menor resistividad, más húmedo. Rehecho en 2026 a partir de los archivos originales.</figcaption>
+      </figure>
       <details class="mas">
         <summary>Seis publicaciones seleccionadas</summary>
         <ol class="pubs">
@@ -1304,6 +1309,9 @@ var portada=(function(){
   });
   ruta.classList.add('rec-js');
 })();
+
+/* 3-dic: el video ERT no se reproduce solo con movimiento reducido */
+(function(){try{var v=document.querySelector('.ert video');if(v&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.setAttribute('controls','');v.pause();}}catch(e){}})();
 </script>
 </body>
 </html>
