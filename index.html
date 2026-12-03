@@ -39,7 +39,7 @@
   --display:"Bricolage Grotesque","Bricolage Respaldo",system-ui,"Segoe UI",Helvetica,Arial,sans-serif;
   --body:"Source Serif 4","Source Serif Respaldo",Georgia,"Times New Roman",serif;
   --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
-  --foto:url(portada-claro.webp); --foto-m:url(portada-claro-m.webp);
+  --foto:url(portada-claro.webp); --foto-m:url(portada-claro-m.webp); --tex:url(textura-claro.png); --tex-tono:rgba(27,26,23,.03);
   --page:72rem; --sesgo:.75; --lento:1.8; --gutter:clamp(1rem,4vw,2.5rem); --bar:3.25rem;
   color-scheme:light;
 }
@@ -47,13 +47,13 @@
   :root:not([data-theme="light"]){
     --bg:#131211; --surface:#1C1A18; --ink:#ECE9E2; --muted:#A39F97; --rule:#2C2926; --rule-strong:#45413C;
     --accent:#FF8F74; --accent-ink:#FFA893; --alert:#F86848;
-    --serie-a:#F86848; --serie-b:#D9555A; --velo:rgba(19,18,17,.6); color-scheme:dark; --e-uso:#7FB394; --e-dev:#8F8B83; --foto:url(portada-oscuro.webp); --foto-m:url(portada-oscuro-m.webp);
+    --serie-a:#F86848; --serie-b:#D9555A; --velo:rgba(19,18,17,.6); color-scheme:dark; --e-uso:#7FB394; --e-dev:#8F8B83; --foto:url(portada-oscuro.webp); --foto-m:url(portada-oscuro-m.webp); --tex:url(textura-oscuro.png); --tex-tono:rgba(236,233,226,.03);
   }
 }
 :root[data-theme="dark"]{
   --bg:#131211; --surface:#1C1A18; --ink:#ECE9E2; --muted:#A39F97; --rule:#2C2926; --rule-strong:#45413C;
   --accent:#FF8F74; --accent-ink:#FFA893; --alert:#F86848;
-  --serie-a:#F86848; --serie-b:#D9555A; --velo:rgba(19,18,17,.6); color-scheme:dark; --e-uso:#7FB394; --e-dev:#8F8B83; --foto:url(portada-oscuro.webp); --foto-m:url(portada-oscuro-m.webp);
+  --serie-a:#F86848; --serie-b:#D9555A; --velo:rgba(19,18,17,.6); color-scheme:dark; --e-uso:#7FB394; --e-dev:#8F8B83; --foto:url(portada-oscuro.webp); --foto-m:url(portada-oscuro-m.webp); --tex:url(textura-oscuro.png); --tex-tono:rgba(236,233,226,.03);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + var(--fig-h,0px) + 1rem);overflow-anchor:none}
@@ -609,6 +609,13 @@ footer{padding-block:1.5rem 2.5rem;font-family:var(--mono);font-size:.78rem;line
 /* 059: el fondo ahora tiene aspecto de micrografía; este rótulo, en el margen izquierdo, dice que es una simulación. Sólo con el fondo activo y donde el margen lo deja caber. */
 .fondo-textura{display:none}.fondo-vivo .fondo-textura{display:block}   /* 067: la textura pareja del fondo (la crea quimiotaxis.js) sólo mientras el fondo está activo */
 @media print{.fondo-textura{display:none!important}}
+/* Textura pareja del fondo (ronda 2 de la 093, 3-dic, pedido de Benjamin: todas las páginas con el fondo texturizado de la portada).
+   Misma fórmula que la capa .fondo-textura de quimiotaxis.js (tono de la tinta al 3 % y grano: tesela de 128 px del dispositivo, alfa = v³·255·0,09),
+   pero estática: dos PNG de 9 KB generados una vez con semilla fija; sólo se descarga el del tema activo. Sin JS. Aquí sólo cuando el fondo vivo no corre (celular, tableta, movimiento reducido, ahorro de datos): con el fondo activo, la capa la pone quimiotaxis.js. */
+html:not(.fondo-vivo) body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;background:var(--tex-tono) var(--tex) 0 0/128px 128px repeat}
+@media (min-resolution:1.5dppx){html:not(.fondo-vivo) body::after{background-size:64px 64px}}
+@media print{html:not(.fondo-vivo) body::after{display:none}}
+
 .fondo-nota{display:none;position:fixed;left:.9rem;bottom:.7rem;z-index:1;width:11.5rem;margin:0;font:.7rem/1.45 var(--mono);color:var(--muted);opacity:.45;transition:opacity .2s ease;cursor:default}
 .fondo-nota:hover,.fondo-nota:focus,.fondo-nota:focus-visible{opacity:1;color:var(--ink)}   /* 064: el rótulo queda tenue en reposo y se resalta con el mouse encima o con el foco del teclado */
 .fondo-nota:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
