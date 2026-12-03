@@ -11,6 +11,17 @@ DOI verificados) en `~/LLM-context/Personal/sitio-personal/`.
 
 Publicado con GitHub Pages desde la rama `main`, raíz del repositorio: https://bengrez.github.io/
 
+## Dossier: agentes de IA y entrada a Herramientas de aula (rama `feat/aula-y-dossier-llm`, 2026-12-03)
+
+- `agentes/index.html`: «Trabajo con agentes de IA», parte del dossier (no es un sitio aparte). Cinco fichas con la estructura de las
+  secciones de la portada (riel con rótulo, título y estado; a la derecha la pregunta y una ficha Qué hice / Método / Resultado / Límites).
+  Copia de `index.html` sólo las reglas de CSS que usa (paleta, tipografía, barra, riel, ficha y botón del tema): si cambian allá, cambiarlas
+  acá. Sin fondo animado. Describe cada caso por lo que hace: sin equipos, rutas, puertos, servicios internos, datos de estudiantes ni Andes.
+- Portada: junto al único botón «Escríbeme», dos enlaces de texto, «Cómo trabajo con agentes de IA» y «Herramientas de aula»; en la barra,
+  «Agentes de IA» desde 1140 px, como el enlace al hub.
+- El hub (`bengrez/aula-herramientas`, rama `feat/estetica-y-temas`) toma la misma estructura de secciones y se ordena por tema. Es anónimo:
+  el enlace va sólo de este sitio hacia el hub, nunca de vuelta.
+
 ## Datos al día con el estado real (rama `feat/sync-vault`, 2026-11-25)
 
 Las cifras de Google Scholar y el estado de cada caso y herramienta viven en `datos/sitio.json`; `scripts/datos.py --pegar` los
