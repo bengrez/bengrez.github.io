@@ -227,3 +227,18 @@ var portada=(function(){
     menu.querySelector('summary').focus();
   });
 })();
+
+(function () {
+  const image = document.getElementById('panel-tima');
+  const button = document.querySelector('button[aria-controls="panel-tima"]');
+  if (!image || !button) return;
+  const still = image.getAttribute('src');
+  const animation = image.dataset.animacion;
+
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    const playing = image.getAttribute('src') === animation;
+    image.src = playing ? still : animation;
+    button.textContent = playing ? 'Reproducir animación' : 'Detener animación';
+  });
+})();
