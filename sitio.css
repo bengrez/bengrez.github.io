@@ -1,0 +1,645 @@
+/* Respaldos locales ajustados al ancho de las fuentes web (medido: Bricolage ocupa el 95 % de
+   Arial; Source Serif, el 100,7 % de Georgia): la página no salta al cargar la fuente real. */
+@font-face{font-family:"Bricolage Respaldo";src:local("Arial"),local("Liberation Sans"),local("Helvetica Neue"),local("Helvetica");size-adjust:95%}
+@font-face{font-family:"Source Serif Respaldo";src:local("Georgia"),local("Liberation Serif"),local("Times New Roman");size-adjust:100.7%}
+/* Paleta de la 013, tomada de las figuras del paper de biocrust (Frontiers in Microbiology 2019):
+   papel cálido con tinta casi negra, acento burdeos #900008 y marca coral #F86848; en oscuro, el
+   burdeos se aclara a coral para que lea. Las figuras se integran al fondo en los dos temas (--serie-a
+   coral, --serie-b burdeos, que en oscuro se aclara). */
+:root{
+  --bg:#FAF9F6; --surface:#F0EEE8; --ink:#1B1A17; --muted:#5B5955; --rule:#DAD7CF; --rule-strong:#B5B1A6;
+  --accent:#900008; --accent-ink:#7A0007; --alert:#D9481F;
+  --serie-a:#EF5536; --serie-b:#900008; --velo:rgba(250,249,246,.6);
+  --e-uso:#3F7A55; --e-dev:#77746D;   /* 055: color del símbolo de estado: verde apagado (publicado), terracota de la paleta (--accent, piloto) y gris (desarrollo) */
+  --display:"Bricolage Grotesque","Bricolage Respaldo",system-ui,"Segoe UI",Helvetica,Arial,sans-serif;
+  --body:"Source Serif 4","Source Serif Respaldo",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  --foto:url(portada-claro.webp); --foto-m:url(portada-claro-m.webp); --tex:url(textura-claro.png); --tex-tono:rgba(27,26,23,.03);
+  --page:72rem; --sesgo:.75; --lento:1.8; --gutter:clamp(1rem,4vw,2.5rem); --bar:3.25rem;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#131211; --surface:#1C1A18; --ink:#ECE9E2; --muted:#A39F97; --rule:#2C2926; --rule-strong:#45413C;
+    --accent:#FF8F74; --accent-ink:#FFA893; --alert:#F86848;
+    --serie-a:#F86848; --serie-b:#D9555A; --velo:rgba(19,18,17,.6); color-scheme:dark; --e-uso:#7FB394; --e-dev:#8F8B83; --foto:url(portada-oscuro.webp); --foto-m:url(portada-oscuro-m.webp); --tex:url(textura-oscuro.png); --tex-tono:rgba(236,233,226,.03);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131211; --surface:#1C1A18; --ink:#ECE9E2; --muted:#A39F97; --rule:#2C2926; --rule-strong:#45413C;
+  --accent:#FF8F74; --accent-ink:#FFA893; --alert:#F86848;
+  --serie-a:#F86848; --serie-b:#D9555A; --velo:rgba(19,18,17,.6); color-scheme:dark; --e-uso:#7FB394; --e-dev:#8F8B83; --foto:url(portada-oscuro.webp); --foto-m:url(portada-oscuro-m.webp); --tex:url(textura-oscuro.png); --tex-tono:rgba(236,233,226,.03);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + var(--fig-h,0px) + 1rem);overflow-anchor:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+.pagina{max-width:var(--page);margin-left:max(0px,calc((100% - var(--page))*var(--sesgo)));margin-right:auto;padding-inline:var(--gutter)}   /* 046: la columna ya no está centrada: del espacio que sobra, el 75 % va a la izquierda (donde vive la simulación) y el 25 % a la derecha; el ancho del texto no cambia */
+a{color:var(--accent-ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px;top:0;z-index:20;background:var(--bg);padding:.5rem 1rem;font-family:var(--display)}
+.skip:focus{left:var(--gutter)}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.015em}
+p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+p+p{margin-top:1em}
+img{max-width:100%;height:auto}
+
+/* ---- barra ---- */
+.barra{position:sticky;top:0;z-index:10}   /* 043: el fondo de la barra sólo cubre la columna (.barra-in): los márgenes quedan libres para el fondo vivo */
+.barra-in{background:var(--bg);background-clip:content-box;display:flex;align-items:center;gap:1.25rem;min-height:var(--bar);font-family:var(--display);font-size:.95rem}
+.marca{font-weight:600;color:var(--ink);text-decoration:none;margin-right:auto;padding-block:.6rem}
+.indice{display:flex;gap:1.15rem}
+.indice a{color:var(--ink);text-decoration:none;padding-block:.75rem;white-space:nowrap}
+.indice a:hover,.marca:hover{text-decoration:underline;text-decoration-thickness:1px}
+@media (max-width:899px){.indice a:not(.fijo){display:none}}
+@media (max-width:1139px){.indice a.ext{display:none}}   /* 051: el enlace al hub sólo cabe en la barra desde 1140 px; antes queda el de la sección Docencia */
+.tema{display:inline-grid;place-items:center;width:2.5rem;height:2.5rem;margin-right:-.6rem;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+.tema i{width:1.05rem;height:1.05rem;border-radius:50%;border:1.5px solid var(--ink);background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+/* 056: pausa del movimiento (WCAG 2.2.2): detiene el fondo y el C. elegans que empuja el párrafo. Va pegada al botón del tema (sin el espacio de la barra);
+   dos barras mientras hay movimiento y un triángulo cuando está pausado (aria-pressed). Sin JS, o con movimiento reducido o ahorro de datos, no se muestra: no hay nada que pausar. */
+.pausa{display:inline-grid;place-items:center;width:2.5rem;height:2.5rem;margin-right:-1.25rem;padding:0;border:0;background:none;color:inherit;cursor:pointer;flex-shrink:0}
+.pausa i{width:.8rem;height:.95rem;border-inline:.24rem solid var(--ink)}
+.pausa[aria-pressed="true"] i{width:0;height:0;border-block:.5rem solid transparent;border-inline:.85rem solid var(--ink);border-inline-end:0;margin-left:.2rem}
+.tema{flex-shrink:0}
+.tema[hidden],.pausa[hidden]{display:none}   /* 056: el display de arriba le ganaba al atributo hidden: sin JS (o, en la pausa, con movimiento reducido) el botón se veía y no hacía nada */
+.js .tema[hidden],.js:not(.sin-mov) .pausa[hidden]{display:inline-grid;visibility:hidden}   /* 056: con JS el lugar de los botones queda reservado desde el comienzo (el script del <head> pone .js y, sin movimiento, .sin-mov): al mostrarlos, «Contacto» no se corre (CLS) */
+/* 056: bajo 420 px el nombre no se parte en dos líneas (la barra crecía a 71 px y tapaba lo que va pegado debajo) y, con el botón de pausa, todo cabe sin
+   desborde horizontal hasta 320 px: letra algo menor, menos espacio, botones de 34 px y la barra con 1 rem de margen lateral (5 px menos que el texto). */
+@media (max-width:419px){.marca{white-space:nowrap;font-size:.84rem}.barra-in{gap:.6rem;padding-inline:1rem}.pausa,.tema{width:2.125rem;height:2.125rem}.pausa{margin-right:-.6rem}.tema{margin-right:-.45rem}}
+@media (max-width:359px){.marca{font-size:.8rem}.barra-in{gap:.5rem}.pausa{margin-right:-.5rem}}
+
+/* ---- portada ---- */
+/* El título se encoge con el scroll: el script fija --k (0 arriba, 1 compacto) y el tamaño de letra, el
+   interlineado, los márgenes y el relleno de la portada van de su valor grande al compacto. Sin JS, --k es 0. */
+.hero{--k:0;padding-block:calc(clamp(2.25rem,6vw,4.5rem)*(1 - var(--k)) + 1.25rem*var(--k)) calc(clamp(2rem,4.5vw,3.25rem)*(1 - var(--k)) + 1.25rem*var(--k))}
+.lugar{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+h1{font-size:calc(clamp(2.3rem,2.5vw + 1rem,3.6rem)*(1 - var(--k)) + clamp(1.75rem,1.4vw + 1.3rem,2.6rem)*var(--k));line-height:calc(.98 + .04*var(--k));letter-spacing:-.035em;max-width:calc(11.5em + 11em*var(--k));margin-top:calc(.9rem - .45rem*var(--k))}
+.lede{font-size:clamp(1.12rem,.5vw + 1rem,1.32rem);line-height:1.5;max-width:35em;margin-top:calc(clamp(1.25rem,3vw,2rem)*(1 - var(--k)) + .9rem*var(--k))}
+/* 053: empuje.js reacomoda las líneas de este párrafo alrededor del C. elegans que lo cruza: el texto real no se toca; mientras dura el empuje se pinta encima una copia por líneas (.emp, decorativa y sin selección) y el original se hace transparente. */
+.hero .lede{position:relative}
+/* 065: retrato en la portada. Una sola foto por tema (--foto: en color para el claro, en blanco y negro para el oscuro), puesta como fondo CSS: el navegador baja sólo la del tema activo, también al cambiar
+   de tema con el botón. En celular va arriba (--foto-m, 3:2) y el título debajo. Desde 900 px es una foto apaisada del alto de la portada, alineada a la derecha de la columna, con Benjamin a la derecha;
+   hacia la izquierda una máscara la desvanece, de modo que las montañas se funden con el texto (render pedido por Benjamin con una captura, 2026-11-23; antes fue un recorte vertical y, antes, una
+   panorámica difuminada detrás del título). El párrafo se acorta a 30em para que termine donde la foto todavía es tenue. Los originales no están en el repo; scripts/retrato.py genera los cuatro WebP. */
+.cumbre{position:relative;aspect-ratio:3/2;width:100%;margin:0 0 1.1rem}
+.cumbre::after{content:"";position:absolute;inset:0;background:var(--foto-m) center/cover no-repeat;border-radius:2px}
+@media (min-width:900px){
+  .hero{position:relative}
+  .hero>*{position:relative;z-index:1}
+  .hero>.lede{max-width:31em;font-size:1.14rem}   /* junto a la foto, el párrafo va un poco más chico (pedido de Benjamin) */
+  .hero>.cumbre{position:absolute;z-index:0;margin:0;width:auto;max-width:calc(100% - 2*var(--gutter));aspect-ratio:2794/1383;right:var(--gutter);
+    top:calc(clamp(2.25rem,6vw,4.5rem)*(1 - var(--k)) + 1.25rem*var(--k));bottom:calc(clamp(2rem,4.5vw,3.25rem)*(1 - var(--k)) + 1.25rem*var(--k))}
+  .cumbre::after{background-image:var(--foto);background-size:auto 100%;background-position:right center;border-radius:0;   /* la foto siempre a su alto y pegada a la derecha: si el recuadro queda más angosto (columna estrecha) se pierde el borde izquierdo, que ya es tenue, y nunca se amplía ni se deforma */
+
+    -webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.1) 18%,rgba(0,0,0,.22) 38%,rgba(0,0,0,.42) 53%,rgba(0,0,0,.82) 64%,#000 71%);mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.1) 18%,rgba(0,0,0,.22) 38%,rgba(0,0,0,.42) 53%,rgba(0,0,0,.82) 64%,#000 71%)}
+}
+@media (min-width:900px) and (max-width:1199px){.hero>.cumbre{bottom:auto;width:58%}.hero>.lede{max-width:26em}}   /* columna angosta: la foto ocupa el 58 % derecho, para que el texto termine donde todavía es tenue */
+.lede.emp-on .pal{display:inline-block;will-change:transform}   /* 063: mientras el nematodo está dentro del párrafo, cada palabra es una caja que se puede desplazar; el texto no se rehace */
+.hero .acciones{transition:transform .6s ease}
+.acciones{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:calc(clamp(1.25rem,3vw,1.9rem)*(1 - var(--k)) + .9rem*var(--k));font-family:var(--display)}
+.btn{display:inline-block;padding:.7rem 1.15rem;border:1px solid var(--ink);border-radius:2px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;line-height:1.2}
+.btn.sec{background:none;color:var(--ink)}
+.ert{margin-block:1.5rem}.ert video{display:block;width:100%;max-width:34rem;height:auto;background:#141312}.ert figcaption{margin-top:.5rem}
+.bio-bloque .bio{margin-top:2.5rem;max-width:38rem}   /* 3-dic: texto que describe a Benjamin, entre «Escríbeme» y la línea de tiempo */
+.acciones .ent{align-self:center;display:inline-block;padding-block:.7rem;color:var(--ink);text-decoration-color:var(--accent);line-height:1.2}   /* 093: las dos entradas del dossier (agentes de IA y el hub) van como enlaces de texto junto al único botón */
+.btn:hover{text-decoration:underline;text-decoration-thickness:1px}
+
+/* ---- las figuras: un panel por caso, SVG en línea, estilo de paper integrado al sitio (iteración 014) ----
+   Las genera scripts/figuras.py (dos variantes: .w desde 900 px, .n en celular y tablet) y las pinta este CSS
+   con las variables del sitio, así que se integran al fondo en los dos temas. Gradiente de detalle por
+   elementos: Data science, dos series, banda ± 2σ y la alerta; Ecología, dos series con barras de error;
+   Docencia, una línea y un acento. Se ve una a la vez, la del caso que se está leyendo (sin botones: la
+   navegación es la barra y el scroll), y se traza al entrar a la sección (clase .traza, que pone el JS cada vez); con movimiento reducido, o sin JS, aparece completa. */
+.serie{background:var(--bg);color:var(--ink)}
+.hoja{margin-block:.4rem .7rem}
+.hoja[hidden]{display:none}
+.plot{position:relative;height:clamp(8rem,24vh,11rem)}
+.fig{display:block;height:100%;width:auto;max-width:100%}
+.fig.w{display:none}
+@media (min-width:900px){.plot{height:clamp(10rem,28vh,14rem)}.fig.w{display:block}.fig.n{display:none}}
+@media (max-width:639px){.plot{height:auto;aspect-ratio:400/220;max-height:30vh}.fig{width:100%;height:auto;max-height:100%}}
+@media (max-height:520px){.plot{height:5.5rem;aspect-ratio:auto}.fig{width:auto;height:100%}.fig .tick,.fig .nota,.fig .sello,.fig .leyenda,.fig .rev{display:none}}
+.fig text{font-family:var(--mono);font-size:15px;fill:var(--muted)}
+.fig .titulo{font-family:var(--display);font-size:17px;font-weight:500;fill:var(--ink)}
+.fig.n .titulo{font-size:16px}
+.fig .sello{font-size:14.5px;fill:var(--muted)}
+.fig .eje{fill:none;stroke:var(--ink);stroke-width:1.1}
+.fig .banda{fill:var(--ink);opacity:.07}
+.fig .ref{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4}
+.fig .nota{font-size:14px}
+.fig .linea{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.fig .linea.a,.fig .a circle,.fig .leyenda .a{stroke:var(--serie-a);fill:none}
+.fig .a circle,.fig .leyenda .a{fill:var(--serie-a)}
+/* La serie b se distingue también por forma (marcador hueco, línea más fina): en oscuro los dos rojos se parecen. */
+.fig .linea.b,.fig .b circle,.fig .leyenda .b{stroke:var(--serie-b);fill:none}
+.fig .b circle,.fig .leyenda .b{fill:var(--bg);stroke-width:2}
+.fig .linea.b{stroke-width:1.7}
+.fig .linea.ink{stroke:var(--ink)}
+.fig .pt path{fill:none;stroke-width:1.5}
+.fig .pt.a path{stroke:var(--serie-a)}
+.fig .pt.b path{stroke:var(--serie-b)}
+.fig .pt.a circle{stroke:none}
+.fig .alerta .guia{fill:none;stroke:var(--serie-b);stroke-width:1;stroke-dasharray:3 3}
+.fig .alerta circle{fill:none;stroke:var(--serie-b);stroke-width:2}
+.fig .alerta text,.fig .acento text{font-family:var(--display);font-size:15px;fill:var(--accent-ink)}
+.fig .acento circle{fill:var(--serie-b)}
+.fig .leyenda text{font-size:14px;fill:var(--ink)}
+/* 059: los recorridos de cada día (puntos tenues bajo la media), la marca de la revisión y las falsas alarmas (cruces) de la simulación de Data science */
+.fig .crudo{fill:none;stroke-width:3.2;stroke-linecap:round;opacity:.3}
+.fig .crudo.a{stroke:var(--serie-a)}
+.fig .crudo.b{stroke:var(--serie-b)}
+.fig .rev path{fill:none;stroke:var(--muted);stroke-width:1.1}
+.fig .rev text{font-size:13px}
+.fig .falsas{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round}
+/* 074: la flota (los otros buses, en gris, detrás del que se desvía) */
+.fig .flota{fill:none;stroke:var(--ink);stroke-width:.9;stroke-linejoin:round;opacity:.2}
+.fig .flota-l{fill:none;stroke:var(--ink);stroke-width:1.4;opacity:.45}
+/* 075: ordenación (Ecología): muestras por grupo (color: con microbios agregados, coral; sin ellos, contorno burdeos; forma: el grupo), taxones como puntos tenues y vectores de la química del suelo */
+.fig.ord .m{fill:var(--serie-a);stroke:var(--bg);stroke-width:.8}
+.fig.ord .s{fill:var(--bg);stroke:var(--serie-b);stroke-width:1.7}
+.fig.ord .tax{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-opacity:.2}
+.fig.ord .vec{fill:none;stroke:var(--muted);stroke-width:1;stroke-linejoin:round;stroke-opacity:.9}
+.fig.ord .vecr text{font-size:12.5px;fill:var(--muted)}
+/* 080: seguimiento (Docencia): los tres estudiantes que bajan, en coral; el marcador es hueco cuando la asistencia del período queda bajo el umbral */
+.fig.seg .m{fill:var(--serie-a);stroke:var(--bg);stroke-width:.8}
+.fig.seg .s{fill:var(--bg);stroke:var(--serie-a);stroke-width:1.8}
+.fig.seg .linea.a{stroke-width:1.7}
+.fig.ord .cero{fill:none;stroke:var(--rule-strong);stroke-width:.8;stroke-dasharray:2 4}
+.fig.ord .fuera{fill:none;stroke:var(--serie-a);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.fig.ord .leyenda .men{fill:var(--muted)}
+/* El trazo: las líneas se dibujan (pathLength="1"), la banda y la referencia aparecen antes, la alerta, los
+   puntos y el acento después. Al volver a la sección se repite, porque el JS quita y vuelve a poner .traza. */
+@media (prefers-reduced-motion:no-preference){
+  /* Curva de los movimientos (017 a 020): lento y visible al partir, un tramo rápido y una llegada suave. Con linear():
+     35 % del tiempo a pendiente 0,35 (12 % del recorrido), 35 % a pendiente 1,75 (cinco veces más rápido: 61 % del
+     recorrido) y 30 % de frenada cuadrática hasta 0 (el 26 % restante). Antes de cada linear() va un cubic-bezier
+     (ease-in-out) para los navegadores que no lo entienden. Escalonado (020; más corto en la 021): cada grupo se mueve en cascada, con
+     retardos y duraciones crecientes, pero las dos líneas duran lo mismo (1 s; retardos .05 y .15 s): banda, referencia y
+     nota 0,4 s; leyenda 0,5 s tras .35 s; alerta y acento 0,5 s tras .9 s; puntos con barras 0,4 s + 0,02 s por punto, con
+     retardo .05 s + 0,05 s por punto. Secuencia completa ≈ 1,4 s (020: 2,0 s). */
+  .fig.traza .linea{stroke-dasharray:1;stroke-dashoffset:1;animation:trazar calc(1s*var(--lento)) cubic-bezier(.6,0,.4,1) forwards;animation-timing-function:linear(0,.123 35%,.737 70%,.832 76%,.905 82%,.958 88%,.989 94%,1)}
+  .fig.traza .linea.b{animation-delay:calc(.05s*var(--lento))}
+  .fig.traza .linea.a{animation-delay:calc(.15s*var(--lento))}
+  .fig.traza .banda,.fig.traza .ref,.fig.traza .nota,.fig.traza .crudo,.fig.traza .rev,.fig.traza .falsas,.fig.traza .flota,.fig.traza .tax,.fig.traza .vec,.fig.traza .vecr,.fig.traza .cero,.fig.traza .fuera{opacity:0;animation:aparecer calc(.4s*var(--lento)) cubic-bezier(.6,0,.4,1) forwards;animation-timing-function:linear(0,.123 35%,.737 70%,.832 76%,.905 82%,.958 88%,.989 94%,1)}
+  .fig.traza .banda{animation-name:aparecer-banda}
+  .fig.traza .crudo{animation-name:aparecer-crudo}
+  .fig.traza .flota{animation-name:aparecer-flota}
+  .fig.traza .alerta,.fig.traza .acento{opacity:0;animation:aparecer calc(.5s*var(--lento)) cubic-bezier(.6,0,.4,1) calc(.9s*var(--lento)) forwards;animation-timing-function:linear(0,.123 35%,.737 70%,.832 76%,.905 82%,.958 88%,.989 94%,1)}
+  .fig.traza .leyenda{opacity:0;animation:aparecer calc(.5s*var(--lento)) cubic-bezier(.6,0,.4,1) calc(.35s*var(--lento)) forwards;animation-timing-function:linear(0,.123 35%,.737 70%,.832 76%,.905 82%,.958 88%,.989 94%,1)}
+  .fig.traza .pt{opacity:0;animation:aparecer calc(.4s*var(--lento)) cubic-bezier(.6,0,.4,1) forwards;animation-timing-function:linear(0,.123 35%,.737 70%,.832 76%,.905 82%,.958 88%,.989 94%,1);animation-duration:calc((.4s + var(--i,0)*.02s)*var(--lento));animation-delay:calc((.05s + var(--i,0)*.05s)*var(--lento))}
+  @keyframes trazar{to{stroke-dashoffset:0}}
+  @keyframes aparecer{to{opacity:1}}
+  @keyframes aparecer-banda{to{opacity:.07}}
+  @keyframes aparecer-crudo{to{opacity:.3}}
+  @keyframes aparecer-flota{to{opacity:.2}}
+}
+
+/* ---- movimiento del contenido ligado al scroll (iteración 019; más suave y escalonado en la 020) ----
+   El bloque de texto de cada sección (la columna derecha; la figura fija y el título de la izquierda no se mueven)
+   sube 1,75 rem a medida que entra a la pantalla, ligado a la posición del scroll y no al tiempo (animation-timeline:
+   view()), con la misma curva que el resto (lento al asomar, rápido, llegada suave; contraste 5×). Escalonado: el rango
+   de scroll crece con la posición del bloque en su grupo, 12 rem el primero y 2 rem más cada uno (hasta 28 rem), así los
+   bloques de una sección se acomodan en cascada. Sin soporte de animation-timeline, el JS aplica lo mismo (más abajo);
+   con movimiento reducido, o sin JS ni soporte, el contenido queda quieto. Excepción registrada del guardrail 6 del
+   CONTEXT («transiciones de entrada por sección»), decisión del dueño del 2026-10-06: sólo este movimiento ligado al
+   scroll, nunca un fade-and-slide automático al cargar. */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .dos>div:not(.riel)>*,.dos>.ruta{--rango:calc(12rem*var(--lento));animation:sube linear both;animation-timing-function:linear(0,.123 35%,.737 70%,.832 76%,.905 82%,.958 88%,.989 94%,1);animation-timeline:view();animation-range:entry 0% entry var(--rango)}
+    .dos>div:not(.riel)>:nth-child(2){--rango:calc(14rem*var(--lento))}
+    .dos>div:not(.riel)>:nth-child(3){--rango:calc(16rem*var(--lento))}
+    .dos>div:not(.riel)>:nth-child(4){--rango:calc(18rem*var(--lento))}
+    .dos>div:not(.riel)>:nth-child(5){--rango:calc(20rem*var(--lento))}
+    .dos>div:not(.riel)>:nth-child(6){--rango:calc(22rem*var(--lento))}
+    .dos>div:not(.riel)>:nth-child(7){--rango:calc(24rem*var(--lento))}
+    .dos>div:not(.riel)>:nth-child(8){--rango:calc(26rem*var(--lento))}
+    .dos>div:not(.riel)>:nth-child(9){--rango:calc(28rem*var(--lento))}
+    @keyframes sube{from{transform:translateY(1.75rem)}to{transform:none}}
+  }
+}
+
+/* ---- la figura fija (desde la 010) ----
+   Con JS, la figura queda pegada bajo la barra mientras se recorren los tres casos (todo lo que hay
+   dentro de .escena, hasta el final de Docencia) y cambia al pasar de sección. Sin JS no se pega.
+   En celular es una franja arriba; desde 960 px queda en la columna izquierda (iteración 016, más abajo). */
+.escena{position:relative}
+.serie.fijo{position:sticky;top:var(--bar);z-index:6;box-shadow:0 10px 16px -12px rgba(0,0,0,.35)}
+.serie.fijo>.pagina{padding-top:.2rem}
+@media (max-height:520px){.serie.fijo .hoja{margin-bottom:.4rem}}
+
+/* ---- estados: cada cosa de la página dice en qué está ---- */
+.estado{font-family:var(--mono);font-size:.8rem;line-height:1.4;color:var(--ink);white-space:nowrap}
+.estado::before{content:"";display:inline-block;width:.66em;height:.66em;margin-right:.5em;border-radius:50%;border:1.5px solid var(--accent)}
+.e-uso::before{background:var(--e-uso);border-color:var(--e-uso)}
+.e-piloto::before{background:linear-gradient(90deg,var(--accent) 50%,transparent 50%)}
+.e-dev::before{border-color:var(--e-dev)}
+
+/* ---- dos columnas, 50/50 (iteración 012; centradas desde la 016) ----
+   Cada sección es un riel a la izquierda (título, fijo mientras dura la sección) y el contenido a la
+   derecha, que avanza con el scroll. Desde 960 px el gráfico queda en la misma columna, sobre el título
+   (bloque «escritorio» más abajo). En celular el riel se parte: el título queda fijo y chico bajo
+   el gráfico, y el estado y el lugar pasan al flujo, sobre el contenido. */
+.seccion{padding-block:clamp(2.25rem,5.5vw,4rem)}
+.dos{display:grid;grid-template-columns:minmax(0,1fr);gap:1.1rem 0}
+.riel h2{font-size:clamp(1.5rem,1.2vw + 1.15rem,2rem);margin-block:.45rem .9rem}
+.riel .donde{font-family:var(--display);font-size:.92rem;color:var(--muted);margin-top:.6rem}
+.riel .estado{display:block}
+.kicker{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+@media (min-width:960px){
+  .dos{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,4vw,3.5rem)}
+  .dos>div:not(.riel){border-top:1px solid var(--rule-strong);padding-top:1.15rem}   /* 077: una línea fina sobre el texto de cada sección, para darle estructura a la página */
+  .riel{position:sticky;top:calc(var(--bar) + var(--fig-h,0px) + 2rem);align-self:start}   /* 047: 2 rem bajo la figura (antes 1,5): el título que sale por arriba se desvanece en ese espacio y no cruza el gráfico */
+  .fuera .riel{top:calc(var(--bar) + 1.5rem)}
+}
+@media (max-width:959px){
+  /* El título es lo primero de la sección y el salto con ancla lo deja justo bajo la figura. */
+  html{scroll-padding-top:calc(var(--bar) + var(--fig-h,0px))}
+  .seccion{padding-top:0}
+  .seccion:not(#ingenieria)::before{content:"";display:block;height:1px;background:var(--rule-strong);margin-inline:var(--gutter)}   /* 078: en el celular, una línea fina entre secciones (la primera va pegada a su figura y no la lleva) */
+  .riel{display:contents}
+  .riel-top{position:sticky;top:calc(var(--bar) + var(--fig-h,0px));z-index:5;background:var(--bg);margin-inline:calc(-1*var(--gutter));padding:.6rem var(--gutter) .65rem}
+  .riel-meta{margin-top:.5rem}
+  .fuera .riel-top{top:var(--bar)}
+  .riel-top .kicker{display:none}
+  .riel h2{font-size:1.05rem;line-height:1.25;margin:0;letter-spacing:-.01em}
+  .riel-meta{display:flex;flex-wrap:wrap;gap:.2rem 1.25rem;align-items:baseline}
+  .riel .donde{margin-top:0}
+}
+
+/* ---- escritorio (≥ 960 px): el gráfico en la columna izquierda, sobre el título (iteración 016) ----
+   .escena pasa a una rejilla de una columna con las cuatro secciones en filas explícitas, y .serie ocupa
+   las cuatro filas: así su alto propio queda pegado bajo la barra mientras dura la escena y se va con ella.
+   La figura vive en la mitad izquierda (la misma división 50/50 de .dos), con fondo opaco para tapar el
+   título que sube; el resto de la franja no recibe clics. El riel (título) se pega bajo la figura. */
+@media (min-width:960px){
+  html{scroll-padding-top:calc(var(--bar) + 1rem)}
+  #sobre-mi,#recorrido,#contacto{scroll-margin-top:0}
+  .escena{display:grid;grid-template-columns:minmax(0,1fr)}
+  .escena>.serie{grid-column:1;grid-row:1 / span 3;align-self:start;border:0;background:none;pointer-events:none}
+  .serie.fijo{top:var(--bar);box-shadow:none}
+  .serie>.pagina,.serie.fijo>.pagina{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(2rem,4vw,3.5rem);padding-top:0}
+  /* 042: sin fondo opaco detrás de la figura (antes un panel de 100vw a la izquierda y hasta la columna derecha escondía el fondo de células;
+     en la 042 p3 tampoco queda el de la columna de la figura): la legibilidad la da el velo del texto. */
+  .serie .hoja{position:relative;grid-column:1;margin:0 calc(-1 * clamp(2rem,4vw,3.5rem)) 0 0;padding:1.5rem clamp(2rem,4vw,3.5rem) .75rem 0;pointer-events:auto}
+  #ingenieria{grid-column:1;grid-row:1}#investigacion{grid-column:1;grid-row:2}#educacion{grid-column:1;grid-row:3}   /* 068: sin el índice de casos, la escena tiene tres filas */
+  /* en la primera fila el título parte bajo la figura, a la altura donde se pega */
+  #ingenieria .riel{margin-top:calc(var(--fig-h,15rem) - clamp(2.25rem,5.5vw,4rem) + 2rem);margin-bottom:-4.5rem}   /* 078: el título, que va bajo la figura, ya no alarga la primera sección: su alto lo da el texto, como en las otras, y el espacio hasta la siguiente es el mismo */
+  /* 047: el título (riel) de una sección que se va hacia arriba pasaba por detrás del gráfico, que no tiene fondo, y se montaba sobre él. Ahora el JS (cortar(), más abajo) mide
+     cuánto de su borde superior queda por encima del borde inferior de la figura (--corte) y el título se desvanece hacia ese borde con una máscara de 30 px: nunca cruza el gráfico y el fondo vivo
+     de la columna sigue a la vista (la máscara es más ancha que el título para no recortar el velo y su sombra). */
+  .escena .riel.corta{-webkit-mask-image:linear-gradient(to bottom,transparent calc(var(--corte,0px) + 40px),#000 calc(var(--corte,0px) + 70px));mask-image:linear-gradient(to bottom,transparent calc(var(--corte,0px) + 40px),#000 calc(var(--corte,0px) + 70px));
+    -webkit-mask-size:calc(100% + 80px) calc(100% + 80px);mask-size:calc(100% + 80px) calc(100% + 80px);-webkit-mask-position:-40px -40px;mask-position:-40px -40px;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+  /* el gráfico llena la columna; la variante ancha desde 1200 px, la angosta (más alta) antes */
+  .plot{height:auto;aspect-ratio:400/220;max-width:calc(44vh * 400 / 220)}
+  .fig{width:100%;height:auto}
+  .fig.w{display:none}.fig.n{display:block}
+}
+@media (min-width:1200px){
+  .plot{aspect-ratio:640/280;max-width:calc(44vh * 640 / 280)}
+  .fig.w{display:block}.fig.n{display:none}
+}
+
+/* ---- índice de casos ---- */
+.intro{max-width:36em}
+.intro .kicker{display:block;margin-bottom:.4rem}
+/* 055: pie de figura de la portada (la figura 1, el gráfico de Data science), en lugar del título «Tres trabajos, el mismo método» */
+.pie-fig{font-family:var(--mono);font-size:.75rem;line-height:1.55;color:var(--muted);margin:0;max-width:34em}
+.estados{display:flex;flex-wrap:wrap;gap:.3rem 1.5rem;margin-top:.9rem}
+.lista{margin-top:clamp(1.25rem,3vw,2rem)}
+.lista a{display:grid;grid-template-columns:7.5rem 1fr auto;align-items:baseline;gap:.2rem 1.5rem;padding-block:1rem;color:inherit;text-decoration:none}
+.lista .tit{font-family:var(--display);font-weight:500;font-size:clamp(1.12rem,.8vw + 1rem,1.4rem);line-height:1.2;letter-spacing:-.01em}
+.lista a:hover .tit{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em;text-decoration-color:var(--accent)}
+.lista .est{display:flex;flex-direction:column;align-items:flex-start}
+/* 055: flecha sutil al final de cada título; se corre 4 px a la derecha con el cursor o el foco (sin movimiento si se pidió reducirlo). La flecha es decoración: no entra en el nombre accesible del enlace. */
+.lista .tit::after{content:"\00a0\00a0→";content:"\00a0\00a0→" / "";position:relative;left:0;color:var(--muted);font-weight:400;transition:left .2s ease,color .2s ease}
+.lista a:hover .tit::after,.lista a:focus-visible .tit::after{left:4px;color:var(--accent-ink)}
+@media (prefers-reduced-motion:reduce){.lista .tit::after{transition:none}.lista a:hover .tit::after,.lista a:focus-visible .tit::after{left:0}}
+@media (max-width:760px),(min-width:960px){.lista a{grid-template-columns:1fr}}
+/* 089: índice de los tres casos, numerado, con el rótulo y el título en una misma línea */
+.indice-casos{counter-reset:caso;list-style:none;padding:0}
+.indice-casos li{counter-increment:caso;border-top:1px solid var(--rule)}
+.indice-casos li:last-child{border-bottom:1px solid var(--rule)}
+.indice-casos a,.indice-casos a:any-link{grid-template-columns:9.5rem 1fr;padding-block:.8rem}
+.indice-casos .kicker::before{content:counter(caso,decimal-leading-zero) "\00a0\00a0"}
+.indice-casos .tit{font-size:clamp(1.05rem,.5vw + .95rem,1.2rem)}
+@media (max-width:480px){.indice-casos a,.indice-casos a:any-link{grid-template-columns:1fr}}
+
+/* ---- un caso: el problema, el método en tres pasos, la evidencia y el detalle plegado ---- */
+.problema{font-family:var(--display);font-size:clamp(1.2rem,.9vw + 1rem,1.6rem);font-weight:500;line-height:1.25;letter-spacing:-.01em;max-width:28em;text-wrap:balance}
+.grafico{max-width:44rem;margin-top:.9rem;font-family:var(--mono);font-size:.78rem;line-height:1.55;color:var(--muted)}
+.grafico b{font-weight:500;color:var(--ink)}
+/* 059: el control de la demostración (Data science): mueve el umbral de la alerta del gráfico. Sin JS no se muestra y el gráfico queda en 2σ. */
+.demo{max-width:30rem;margin-top:1.1rem;font-family:var(--mono);font-size:.8rem;line-height:1.55;color:var(--muted)}
+.demo[hidden]{display:none}
+.demo label{display:block;font-family:var(--display);font-size:1rem;font-weight:600;color:var(--ink)}
+.demo input{display:block;width:100%;height:2.25rem;margin:.15rem 0 0;accent-color:var(--accent);cursor:pointer}
+.demo .esc{display:flex;justify-content:space-between}
+.demo output{display:block;margin-top:.45rem;color:var(--ink)}
+.solo-lector{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* 068: la frase de resultado de la demostración queda sólo para lectores de pantalla (Benjamin: sin texto, sólo el control y el gráfico) */
+.dos>div:not(.riel)>.problema + .nota{margin-top:.9rem}
+/* 060: los hechos de cada trabajo en filas cortas (rótulo y una línea), en lugar del método en tres pasos (Medir, Ver la desviación, Explicar y actuar), que salió por pedido de Benjamin */
+.hechos{margin-top:clamp(1.5rem,3vw,2.25rem)}
+.hechos>div{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:.15rem 1.25rem;padding-block:.55rem}
+.hechos dt{font-family:var(--display);font-weight:600;font-size:.95rem;line-height:1.4;padding-top:.1rem}
+.hechos dd{margin:0;font-size:1rem;line-height:1.5;max-width:34em}
+@media (max-width:560px){.hechos>div{grid-template-columns:1fr}}
+.resultado{margin-top:.2rem;padding-block:.4rem .2rem}
+.resultado dd{font-size:clamp(1.6rem,1.2vw + 1.2rem,2.1rem);color:var(--accent-ink)}
+/* 061: «Sobre mí» va antes de los trabajos; el retrato (cuando exista) queda bajo el título, en la columna izquierda */
+.retrato{margin:1.25rem 0 0;max-width:13rem}
+.retrato img{display:block;width:100%;height:auto;border:1px solid var(--rule)}
+#sobre-mi .nota{margin-top:1.4rem}
+#sobre-mi .ruta{margin-top:1.6rem}
+.ruta dt .sub{display:inline;margin:0 0 0 .5rem;font-weight:400}   /* 081: el recorrido va abierto, antes de los casos; el lugar y los años, junto al nombre */
+#sobre-mi + #recorrido{padding-top:0}
+.remate{font-family:var(--display);font-weight:600;font-size:1.15rem;line-height:1.3;margin-top:.5rem}
+.flota span{font-family:var(--mono);font-size:.74rem}
+.con-que{font-family:var(--mono);font-size:.82rem;line-height:1.6;color:var(--muted);margin-top:1.25rem}
+.con-que b{font-weight:500;color:var(--ink)}
+/* 082: «Con qué trabajo», bajo el título de «Sobre mí» (columna izquierda en escritorio; entre el título y el recorrido en el celular) */
+.rotulo{font-family:var(--display);font-size:.95rem;font-weight:500;line-height:1.3;max-width:26rem;margin:1.6rem 0 0;padding-bottom:.45rem;border-bottom:1px solid var(--rule-strong)}
+.oficio{display:grid;gap:.7rem;max-width:26rem;margin-top:.75rem}
+.oficio>div{display:grid;grid-template-columns:6.6rem minmax(0,1fr);gap:0 .9rem}
+.oficio dt{color:var(--ink)}
+.oficio dd{margin:0}
+.evidencia{margin-top:clamp(1.75rem,4vw,2.75rem)}
+.evidencia figcaption,.pie{font-family:var(--mono);font-size:.78rem;line-height:1.55;color:var(--muted);margin-top:.8rem;max-width:62em}
+.seccion h3.titulo{font-size:1.2rem;margin-top:clamp(2rem,4.5vw,3rem)}
+.seccion h3.titulo + .estado{display:block;margin-top:.35rem}
+.nota{max-width:36em}
+
+/* ---- esquemas de flujo, en HTML: fila con ramas en escritorio, columna en móvil ---- */
+.flujo{--fg:1.6rem;display:grid;gap:var(--fg);font-family:var(--display);
+  --fh:polygon(0 4px,calc(100% - 7px) 4px,calc(100% - 7px) 0,100% 4.5px,calc(100% - 7px) 9px,calc(100% - 7px) 5px,0 5px);
+  --fv:polygon(4px 0,5px 0,5px calc(100% - 7px),9px calc(100% - 7px),4.5px 100%,0 calc(100% - 7px),4px calc(100% - 7px))}
+.flujo li{position:relative;min-width:0;padding:.65rem .7rem .7rem;border:1px solid var(--rule-strong);background:var(--surface)}
+.flujo b{display:block;font-weight:600;font-size:.95rem;line-height:1.2}
+.flujo span{display:block;margin-top:.25rem;font-size:.82rem;line-height:1.35;color:var(--muted)}
+.flujo .db{border-color:var(--accent);border-width:1.5px}
+.flujo .ale{border-color:var(--alert);border-width:1.5px}
+.flujo .aparte{border-style:dashed;background:none;align-self:start}
+.flujo li::before,.flujo li::after{position:absolute;background:var(--rule-strong)}
+.flujo .det::after{background:var(--alert)}
+/* Flecha a la derecha / flecha hacia abajo, cada una en un solo pseudo-elemento recortado. */
+.flujo .fd::after,.flujo .fb::after,.flujo .fb2::before{content:""}
+/* Con el contenido en media columna (desde 016) ya no cabe la fila de cinco: la disposición en dos
+   columnas con flechas hacia abajo, que era la de 960 a 1099 px, vale para todos los anchos. */
+.flujo .fd::after,.flujo .fb::after,.flujo .fb2::before{left:50%;top:calc(100% + 1.5px);width:9px;height:var(--fg);margin-left:-4.5px;clip-path:var(--fv)}
+/* La flota se bifurca en la base: a la izquierda sigue al mapa, a la derecha va al detector. */
+.flota{grid-template-columns:repeat(2,minmax(0,1fr))}
+.flota .can,.flota .ing,.flota .db{grid-column:1 / -1}
+.flota .db::after{left:25%}
+.flota .db::before{left:75%}
+.flota .api{grid-area:4 / 1}.flota .map{grid-area:5 / 1}
+.flota .det{grid-area:4 / 2}.flota .ale{grid-area:5 / 2}
+.colegio .aparte{margin-top:-.6rem}
+
+/* ---- más detalle, plegado ---- */
+.mas{margin-top:clamp(1.5rem,3vw,2rem)}
+.mas summary{display:flex;align-items:baseline;gap:.7rem;padding-block:.85rem;font-family:var(--display);font-weight:500;cursor:pointer;list-style:none}
+.mas summary::-webkit-details-marker{display:none}
+.mas summary::before{content:"+";font-family:var(--mono);color:var(--accent-ink);width:.7em}
+.mas[open] summary::before{content:"−"}
+.mas summary:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
+.mas>:last-child{margin-bottom:1.25rem}
+.mas + .mas{margin-top:0}   /* 063: los desplegables seguidos van pegados */
+/* 064: más aire donde corre el fondo vivo (las mismas condiciones con que se carga quimiotaxis.js: ≥ 1024 px, puntero fino y sin movimiento reducido; así el espacio no cambia al arrancar el fondo).
+   Cada bloque de texto lleva alrededor un espacio quieto (desde la 065: 40 px y 126 px de caída a 1440; 53 y 168 a 1920), así que los grupos de una misma sección (--grupo: 112 px a 1440, 150 a 1920) quedan
+   dentro de un mismo espacio quieto y la animación corre en los márgenes, en la columna vacía junto a los títulos y entre secciones (el doble de --aire: 259 px a 1440; 346 px a 1920). */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  :root{--grupo:clamp(2.25rem,3vw,3.5rem);--aire:clamp(3rem,4.5vw,5.5rem)}   /* 077: --aire a la mitad (65 px a 1440; eran 130): Benjamin veía mucho espacio perdido entre secciones. 068: con el texto en un párrafo por prueba, los grupos van más juntos (65 px a 1440; eran 112) */
+  .seccion{padding-block:var(--aire)}
+  .dos>div:not(.riel)>:is(.hechos,.metricas:not(.resultado),.lista,.evidencia,.mas){margin-top:var(--grupo)}
+  .dos>div:not(.riel)>.mas + .mas{margin-top:0}
+  .hechos>div{padding-block:.8rem}
+  #sobre-mi + #recorrido{padding-top:0}
+}
+.mas>.evidencia:first-of-type,.mas>.herr:first-of-type{margin-top:.5rem}
+.ficha{display:grid;grid-template-columns:11.5rem 1fr}
+@media (min-width:960px){.ficha{grid-template-columns:8.5rem 1fr}}
+.ficha dt{font-family:var(--display);font-size:.95rem;color:var(--muted);padding:.75rem 1rem .75rem 0}
+.ficha dd{padding:.75rem 0}
+.ficha .estado{display:block;margin-top:.3rem}
+@media (max-width:560px){.ficha{grid-template-columns:1fr}.ficha dd{padding-top:0}.ficha dt{padding-bottom:.2rem}}
+.pubs li{display:grid;grid-template-columns:3.5rem 1fr;gap:0 1rem;padding:.6rem 0}
+.pubs .year{font-family:var(--mono);font-size:.85rem;color:var(--muted);padding-top:.2rem}
+.pubs .venue{display:block;font-style:italic;color:var(--muted);font-size:.95rem;margin-top:.1rem}
+.pubs .note{font-style:normal;font-family:var(--display);font-size:.85rem}
+.outlinks{font-family:var(--display);padding-top:.9rem}
+
+/* ---- investigación: perfil RNA-SIP junto a la nota ---- */
+.sip{display:grid;grid-template-columns:minmax(0,22rem) minmax(0,1fr);gap:1.25rem clamp(1.5rem,3vw,2.5rem);align-items:start}
+.sip .arte{border:1px solid var(--rule);background:var(--surface)}
+.sip svg{display:block;width:100%;height:auto}
+.arte .ax{fill:none;stroke:var(--rule-strong);stroke-width:1px}
+.arte .c12{fill:none;stroke:var(--muted);stroke-width:1.6px}
+.arte .c13{fill:none;stroke:var(--accent);stroke-width:1.8px}
+.arte .a13{fill:var(--accent);opacity:.14}
+.arte text{font-family:var(--mono);font-size:10px;fill:var(--muted)}
+.arte .tit{font-family:var(--display);font-size:11.5px;fill:var(--ink)}
+.arte .t13{fill:var(--accent-ink)}
+.arte .p12 circle{fill:var(--surface);stroke:var(--muted);stroke-width:1.3px}
+.arte .p13 circle{fill:var(--accent)}
+.arte .cp{fill:var(--serie-b)}
+.arte .cc{fill:var(--rule-strong)}
+.arte img{display:block;width:100%;height:auto}
+.sip + .sip{margin-top:clamp(1.25rem,3vw,2rem)}
+@media (max-width:700px),(min-width:960px){.sip{grid-template-columns:1fr}.sip .arte{max-width:22rem}}
+.metricas{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.9rem 2.25rem;margin-top:clamp(1.5rem,3vw,2rem);padding-block:.9rem}
+.metricas div{display:flex;flex-direction:column-reverse}
+.metricas dt{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.metricas dd{font-family:var(--display);font-size:1.5rem;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums}
+.metricas .cuando{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-left:auto}
+.metricas .cuando dt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* 053: la fuente ya es un par dt/dd válido dentro de la lista (axe: definition-list); el rótulo «fuente» sólo lo leen los lectores de pantalla */
+.metricas .cuando dd{font-family:var(--mono);font-size:.78rem;font-weight:400;line-height:inherit;color:var(--muted)}
+/* 084–088: las cifras de «Sobre mí», ordenadas como una tabla chica bajo su rótulo: tres columnas fijas y dos filas con una línea entre ellas. Arriba, la producción
+   (artículos, capítulo de libro, patente); abajo, el índice h, las citas y, en la tercera columna, las citas por año en barras (086–087: datos del perfil de Google Scholar, con la
+   paleta del sitio; el año en curso va con barra hueca). */
+#sobre-mi .metricas + .rotulo,#sobre-mi .nota + .rotulo{max-width:none;margin-top:clamp(2rem,3.2vw,3rem)}
+#sobre-mi .metricas{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.6fr);gap:0;align-items:stretch;margin-top:0;padding-block:0}
+#sobre-mi .metricas>div{justify-content:flex-end;padding:.8rem 1rem .85rem 0}
+#sobre-mi .metricas>div:nth-child(n+4){border-top:1px solid var(--rule)}
+#sobre-mi .metricas .cuando{grid-column:1 / -1;margin-left:0;padding-bottom:0}
+#sobre-mi .metricas>div:nth-child(4){justify-content:center}   /* 089: el índice h y las citas, centrados en el alto de su fila (que lo da el gráfico) */
+#sobre-mi .metricas .con-chispa{grid-column:2 / -1;display:grid;grid-template-columns:1fr 1.6fr;grid-template-columns:subgrid;grid-template-rows:1fr auto auto 1fr;padding-right:0}
+.con-chispa dd{grid-column:1;grid-row:2}
+.con-chispa dt{grid-column:1;grid-row:3}
+.con-chispa .graf{grid-column:2;grid-row:1 / -1;line-height:0;max-width:13rem}
+@media (max-width:480px){#sobre-mi .metricas{grid-template-columns:auto minmax(4.5rem,1fr) auto}#sobre-mi .metricas dt{overflow-wrap:normal}#sobre-mi .metricas .con-chispa{grid-template-columns:minmax(0,1fr) auto;grid-template-columns:subgrid}.con-chispa .graf{grid-column:1 / -1;grid-row:4;margin-top:.8rem}#sobre-mi .metricas>div:nth-child(4){justify-content:flex-end}#sobre-mi .metricas .con-chispa{grid-template-rows:auto auto auto auto}}   /* en pantallas angostas las barras van bajo la cifra, a tamaño legible */
+.chispa{display:block;width:100%;height:auto;overflow:visible}
+.chispa rect{fill:var(--serie-a)}
+.chispa .curso{fill:var(--bg);stroke:var(--serie-a);stroke-width:1.2}
+.chispa .base{fill:none;stroke:var(--rule-strong);stroke-width:1}
+.chispa text{font-family:var(--mono);font-size:9px;font-weight:400;fill:var(--muted)}
+.chispa .v{fill:var(--ink)}
+@media (max-width:400px){#sobre-mi .metricas>div{padding-right:.8rem}}
+
+/* ---- herramientas publicadas: dos piezas distintas, cada una con su captura ---- */
+.herr{position:relative;display:grid;gap:1rem clamp(1.25rem,3vw,2rem);margin-top:1.25rem;padding-top:1.25rem}
+.herr-a{grid-template-columns:minmax(0,17rem) minmax(0,1fr)}
+.herr img{display:block;width:100%;border:1px solid var(--rule)}
+.herr:hover img{border-color:var(--accent)}
+.herr h4{margin:0;font-family:var(--display);font-size:1.3rem;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.herr h4 a{color:inherit;text-decoration-color:var(--accent)}
+.herr h4 a::after{content:"";position:absolute;inset:0}
+.herr .sub{font-family:var(--display);color:var(--muted);margin-top:.15rem}
+.herr .estado{display:block;margin-top:.4rem;white-space:normal}   /* 051: un estado largo tiene que poder partirse en celular */
+.campos{display:grid;grid-template-columns:5.5rem 1fr;gap:.45rem 1rem;margin-top:.9rem;font-size:.98rem;line-height:1.45}
+.campos dt{font-family:var(--display);font-size:.9rem;color:var(--muted);padding-top:.08rem}
+/* 051: las fichas sin captura llevan un recuadro tipográfico (su fórmula o su título), el mismo del hub; y el enlace a todas */
+.tipo{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.4rem;aspect-ratio:3/2;padding:.75rem;text-align:center;background:var(--surface);border:1px solid var(--rule)}
+.tipo b{font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,1.2vw + 1.1rem,2rem);letter-spacing:-.02em;line-height:1.05;color:var(--ink)}
+.tipo span{font-family:var(--mono);font-size:.74rem;color:var(--muted);line-height:1.35}
+.herr:hover .tipo{border-color:var(--accent)}
+.mas-herr{margin-top:1.5rem;font-family:var(--display);font-size:1.05rem}
+@media (min-width:960px){.herr-a{grid-template-columns:1fr}.herr-a img,.herr-a .tipo{max-width:15rem}}
+@media (max-width:640px){.herr-a{grid-template-columns:1fr}.campos{grid-template-columns:1fr;gap:.1rem}.campos dd+dt{margin-top:.5rem}}
+
+/* ---- recorrido: estaciones sobre una línea vertical ---- */
+.ruta{display:grid;font-size:.98rem;line-height:1.45}
+.ruta>div{position:relative;border-left:1px solid var(--rule-strong);padding:0 0 1.25rem 1.2rem}
+.ruta>div:last-child{padding-bottom:0}
+.ruta>div::before{content:"";position:absolute;left:-5.5px;top:.3rem;width:10px;height:10px;border-radius:50%;background:var(--bg);border:1.6px solid var(--accent)}
+.ruta>div:last-child::before{background:var(--accent)}
+.ruta dt{font-family:var(--display);font-weight:600;line-height:1.25;margin-bottom:.35rem}
+.ruta .sub{display:block;font-family:var(--display);font-size:.86rem;color:var(--muted);margin-top:.4rem}
+/* 055: cada hito se abre con 1–2 frases (botón en el nombre, aria-expanded). Sin JS el texto queda visible; con JS, cerrado no ocupa alto (0fr) ni se lee (visibility). */
+.ruta dd{margin:0}
+/* 069: logos a la izquierda de cada hito del recorrido (PUCV, UWA y Andes), en un solo tono: cada logo es una máscara (PNG con sólo alfa) sobre el color del texto, así se ve igual de bien en claro y en oscuro.
+   070: son los oficiales (el sello de la PUCV y el escudo de la UWA, tomados de los sitios de cada universidad) y miden 2,6 rem (072: Benjamin los pidió más chicos; en la 070 medían 3,5). En pantallas angostas la línea de tiempo se corre para dejarles lugar;
+   desde 960 px cuelgan a la izquierda de la línea, sobre el espacio entre las dos columnas. 081: el recorrido va siempre a la vista, así que los logos se bajan con la página; por eso pesan poco (96 px de alto). */
+.ruta.con-logos{margin-left:3.4rem}
+.ruta.con-logos>div{min-height:3.7rem}
+.ruta .logo{position:absolute;left:-3.6rem;top:-.2rem;width:2.6rem;height:2.6rem;background:var(--ink);opacity:.85;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
+.logo-pucv{--logo:url(logo-pucv.png)}.logo-uwa{--logo:url(logo-uwa.png)}.logo-andes{--logo:url(logo-andes.png)}.logo-ide{--logo:url(logo-ide.png)}
+@media (min-width:960px){.ruta.con-logos{margin-left:0}}
+/* 083: en escritorio «Sobre mí» va con los lados cambiados (Benjamin): el recorrido a la izquierda y el título con «Con qué trabajo» a la derecha. El orden del HTML no cambia (título primero); los logos quedan dentro de la columna, como en el celular. */
+@media (min-width:960px){#sobre-mi .dos>.riel{grid-column:2;grid-row:1}#sobre-mi .dos>div:not(.riel){grid-column:1;grid-row:1}#sobre-mi .ruta.con-logos{margin-left:3.4rem}}
+.rec-btn{position:relative;display:block;width:100%;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;line-height:inherit;text-align:left;cursor:pointer}
+.rec-btn:hover .rec-t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
+.rec-ind{display:inline-block;margin-left:.55em;font-family:var(--mono);font-weight:400;color:var(--muted);transition:transform .25s ease}
+.rec-abierto .rec-ind{transform:rotate(45deg)}
+@media (max-width:430px){.rec-ind{position:absolute;top:0;right:-.6rem;margin:0}}   /* en celular el indicador va en la holgura derecha: dentro de la línea hacía que «The University of Western Australia, Perth» se partiera y el Recorrido creciera */
+.rec-js .rec-mas{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .3s cubic-bezier(.4,0,.2,1),opacity .25s ease,visibility 0s .3s}
+.rec-js .rec-abierto .rec-mas{grid-template-rows:1fr;visibility:visible;opacity:1;transition-delay:0s}
+.rec-mas>div{min-height:0;overflow:hidden}
+.rec-mas p{margin:.55rem 0 0;font-size:.92rem;line-height:1.5;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.rec-ind,.rec-js .rec-mas{transition:none}}
+
+/* Con la serie fija, el borde de salto ya lleva su alto (scroll-padding); lo que está fuera de .escena no. */
+@media (max-width:959px){#sobre-mi,#recorrido,#contacto{scroll-margin-top:calc(0px - var(--fig-h,0px))}}   /* 056: antes era global y, por ir después, anulaba la regla de escritorio (scroll-margin-top:0): «Agentes de IA» dejaba el título 98 px fuera de la vista */
+
+/* ---- contacto ---- */
+.correo{display:inline-block;font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,3.6vw,2.6rem);overflow-wrap:anywhere;letter-spacing:-.02em;line-height:1.15;color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:.16em}
+.perfiles{display:flex;flex-wrap:wrap;gap:.2rem 1.75rem;margin-top:1.4rem;font-family:var(--display)}
+.perfiles a{display:inline-block;padding-block:.4rem}
+@media (min-width:960px){.correo{font-size:clamp(1.5rem,2.2vw,2rem)}}
+/* ---- texto protegido sobre el fondo vivo (iteración 026), sólo escritorio ----
+   quimiotaxis.js pone .fondo-vivo en <html> mientras el fondo de células está activo (≥ 1024 px, puntero fino, sin movimiento
+   reducido); sin él, nada de esto se aplica. Cada bloque de texto lleva un velo del color de la página al 60 % de opacidad (039: era 72 %; con el fondo
+   visible sólo dentro de la luz del cursor, el velo puede ser más leve y dejar ver lo que pasa bajo el texto; el texto secundario conserva ≥ 5:1 con una célula debajo) y sin
+   borde, y su sombra del mismo color, con desenfoque, lo difumina hacia afuera sin tocar el diseño: las células pasan «por
+   detrás» y se atenúan bajo el texto sin desaparecer. Los gráficos tienen su propia franja. */
+.fondo-vivo:not(.velo-js) :is(.mas-herr,.hero .lugar,.hero h1,.hero .lede,.hero .acciones,.riel-top,.riel-meta,.intro,.estados,.lista,.problema,.demo,.grafico,.hechos,.con-que,.mas,.metricas,h3.titulo,.pie,.herr,.ruta,.correo,.perfiles,.nota,.evidencia figcaption,footer .pagina){
+  background:var(--velo);box-shadow:0 0 12px 9px var(--velo);border-radius:3px}
+.fondo-vivo:not(.velo-js) .hero h1{box-shadow:0 0 16px 12px var(--velo)}
+/* 062: desde esta iteración el velo lo pone quimiotaxis.js en una sola capa continua (clase .velo-js en <html>): sin rectángulos por bloque. Las dos reglas de arriba quedan como respaldo si esa capa no existe. */
+
+/* ---- celular: más aire y menos información a la vista (iteración 022) ----
+   Más margen lateral y más espacio entre bloques y entre líneas, el gráfico un poco más ancho (la franja fija casi a
+   los bordes, con más espacio arriba y abajo) y la descripción de cada gráfico plegada («Cómo leer el gráfico», el JS
+   la mete en un <details>; sin JS se ve completa). No cambia ningún texto ni gráfico. */
+@media (max-width:639px){
+  :root{--gutter:1.3rem}
+  body{line-height:1.7;letter-spacing:.004em;word-spacing:.05em}
+  .serie>.pagina{padding-inline:.6rem}
+  .hoja{margin-block:.55rem .65rem}
+  /* 023: con JS la franja lleva el gráfico más chico (76 % del ancho). 056: ya no se encoge ni se aclara al bajar (llegaba a 56 % y 45 % de opacidad: rótulos de
+     7–8 px con contraste de 2–3,9:1, WCAG 1.4.3 y 1.4.11); el 76 % es el piso y la opacidad queda en 1. Sin JS queda como en la 022, a todo el ancho. */
+  .js .serie .plot{width:76%;margin-inline:auto}   /* con la clase .js del <head>: ya en la primera pintura, sin esperar al script del final (CLS) */
+  .riel-top{padding-block:.75rem .8rem}
+  .seccion{padding-bottom:3.5rem}
+  .estados{margin-top:1.25rem;gap:.5rem 1.5rem}
+  .lista{margin-top:1.75rem}
+  .lista a{padding-block:1.25rem}
+  .problema{margin-top:.5rem;line-height:1.35}
+  .grafico{margin-top:1.4rem;line-height:1.75}
+  .mas.grafico-d{margin-top:1.4rem}
+  .mas.grafico-d>p{margin-top:0}
+  .hechos{margin-top:2.25rem}
+  .hechos>div{padding-block:.8rem}
+  .hechos dd{line-height:1.7}
+  .con-que{margin-top:1.75rem;line-height:1.75}
+  .evidencia{margin-top:2.5rem}
+  .flujo{--fg:2rem}
+  .mas{margin-top:2.25rem}
+  .herr{margin-top:2rem;padding-top:1.75rem;gap:1.25rem}
+  .campos{gap:.7rem 1rem;line-height:1.6}
+  .ruta>div{padding-bottom:1.75rem}
+  .ruta dt .sub{display:block;margin:.2rem 0 0}   /* 081: en pantallas angostas, el lugar y los años bajo el nombre */
+  .sip{gap:1.5rem}
+}
+footer{padding-block:1.5rem 2.5rem;font-family:var(--mono);font-size:.78rem;line-height:1.6;color:var(--muted)}
+/* 059: el fondo ahora tiene aspecto de micrografía; este rótulo, en el margen izquierdo, dice que es una simulación. Sólo con el fondo activo y donde el margen lo deja caber. */
+.fondo-textura{display:none}.fondo-vivo .fondo-textura{display:block}   /* 067: la textura pareja del fondo (la crea quimiotaxis.js) sólo mientras el fondo está activo */
+@media print{.fondo-textura{display:none!important}}
+/* Textura pareja del fondo (ronda 2 de la 093, 3-dic, pedido de Benjamin: todas las páginas con el fondo texturizado de la portada).
+   Misma fórmula que la capa .fondo-textura de quimiotaxis.js (tono de la tinta al 3 % y grano: tesela de 128 px del dispositivo, alfa = v³·255·0,09),
+   pero estática: dos PNG de 9 KB generados una vez con semilla fija; sólo se descarga el del tema activo. Sin JS. Aquí sólo cuando el fondo vivo no corre (celular, tableta, movimiento reducido, ahorro de datos): con el fondo activo, la capa la pone quimiotaxis.js. */
+html:not(.fondo-vivo) body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;background:var(--tex-tono) var(--tex) 0 0/128px 128px repeat}
+@media (min-resolution:1.5dppx){html:not(.fondo-vivo) body::after{background-size:64px 64px}}
+@media print{html:not(.fondo-vivo) body::after{display:none}}
+
+.fondo-nota{display:none;position:fixed;left:.9rem;bottom:.7rem;z-index:1;width:11.5rem;margin:0;font:.7rem/1.45 var(--mono);color:var(--muted);opacity:.45;transition:opacity .2s ease;cursor:default}
+.fondo-nota:hover,.fondo-nota:focus,.fondo-nota:focus-visible{opacity:1;color:var(--ink)}   /* 064: el rótulo queda tenue en reposo y se resalta con el mouse encima o con el foco del teclado */
+.fondo-nota:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.fondo-nota{transition:none}}
+/* 064: la barra superior se funde con el fondo vivo. Su fondo sigue siendo opaco (el texto de la página pasa por debajo al desplazar), pero quimiotaxis.js la trata como un bloque más: alrededor queda el mismo
+   espacio quieto con caída suave, así que su rectángulo ya no se ve contra la animación. Abajo, una franja que se desvanece para que el texto que sube no se corte en seco. */
+.velo-js .barra-in{position:relative}
+.velo-js .barra-in::after{content:"";position:absolute;left:var(--gutter);right:var(--gutter);top:100%;height:1rem;background:linear-gradient(to bottom,var(--bg),transparent);pointer-events:none}
+@media (min-width:1440px){.fondo-vivo .fondo-nota{display:block}}
+
+/* Portada abreviada y dossier */
+.indice .entrada-dossier{font-weight:700;color:var(--accent-ink)}
+.ambitos-portada{display:grid;gap:1rem;margin:0}
+.ambitos-portada div{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:.25rem 1rem;border-top:1px solid var(--rule);padding-top:.65rem}
+.ambitos-portada dt{font-family:var(--display);font-weight:600}
+.ambitos-portada dd{color:var(--muted);margin:0}
+.enlace-dossier{margin-top:1.3rem;font-family:var(--display);font-weight:600}
+@media(max-width:480px){.ambitos-portada div{grid-template-columns:1fr}}
+
+.dossier-intro{padding-block:clamp(1.75rem,4vw,3rem) 1.5rem}
+.dossier-intro h1{font-size:clamp(2.65rem,5vw,4.25rem);line-height:1.05;letter-spacing:-.045em;margin:0}
+.dossier-intro p:not(.kicker){color:var(--muted);font-size:1.1rem;margin:.6rem 0 0}
+.dossier-intro .kicker{margin-bottom:.65rem}
+.pagina-dossier .indice [aria-current]{font-weight:700;color:var(--accent-ink)}
+.dossier-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:stretch}
+.dossier-ficha{border:1px solid var(--rule);border-top:2px solid var(--accent);padding:clamp(.9rem,1.6vw,1.45rem);background:var(--surface)}
+.dossier-ficha h2{font-size:clamp(1.25rem,1.7vw,1.65rem);line-height:1.13;margin:0 0 1.05rem;min-height:3.55em;text-wrap:balance}
+.dossier-ficha h2 span{display:block;font:500 .79rem/1.2 var(--mono);letter-spacing:.035em;color:var(--accent-ink);margin:0 0 .45rem}
+.dossier-ficha dl{margin:0}
+.dossier-ficha dt{font:600 .85rem/1.3 var(--display);margin:.85rem 0 .2rem}
+.dossier-ficha dd{font-size:1rem;line-height:1.45;margin:0}
+.dossier-fuentes{list-style:none;display:flex;flex-wrap:wrap;gap:.3rem .8rem;padding:0;border-top:1px solid var(--rule);margin:.9rem 0 0;padding-top:.65rem;font:400 .8rem/1.4 var(--display)}
+.dossier-explorar{padding-block:clamp(2.75rem,6vw,5rem)}
+.dossier-explorar h2{font-size:clamp(1.8rem,3vw,2.5rem);margin:0}
+.ambitos-enlaces{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-top:.8rem;font-family:var(--display);font-weight:600}
+.dossier-ambito{margin-top:1.75rem;border-top:1px solid var(--rule);padding-top:1rem}
+.dossier-ambito h3{margin:0 0 .7rem;font-size:1.4rem}
+.dossier-enlaces{list-style:none;margin:0;padding:0;display:grid;gap:.65rem}
+.dossier-enlaces p,.dossier-ert p,.dossier-ert figcaption{color:var(--muted)}
+.dossier-enlaces p{margin:0}
+.dossier-ert{display:grid;grid-template-columns:minmax(0,1fr) minmax(13rem,23rem);gap:clamp(1rem,4vw,3rem);align-items:start;margin-top:1.2rem;padding:1.15rem;border:1px solid var(--rule);background:var(--surface)}
+.dossier-ert h4{margin:0 0 .65rem;font:600 1.17rem/1.25 var(--display)}
+.dossier-ert p{margin:0}
+.dossier-ert p+p{margin-top:.55rem}
+.dossier-ert figure{margin:0}
+.dossier-ert video{display:block;width:100%;height:auto;border:1px solid var(--rule)}
+.dossier-ert figcaption{font-size:.83rem;line-height:1.35;margin-top:.5rem}
+@media(max-width:840px){
+  .dossier-grid,.dossier-ert{grid-template-columns:1fr}
+  .dossier-ficha h2{min-height:0}
+}

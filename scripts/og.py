@@ -18,7 +18,8 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent
 idx = (RAIZ / "index.html").read_text(encoding="utf-8")
 
 h1 = re.search(r"<h1>(.*?)</h1>", idx, re.S).group(1).strip()
-svg = re.search(r'<!-- fig:ds -->\s*(<svg class="fig w ds".*?</svg>)', idx, re.S).group(1)
+casos = (RAIZ / "dossier" / "casos" / "index.html").read_text(encoding="utf-8")
+svg = re.search(r'<!-- fig:ds -->\s*(<svg class="fig w ds".*?</svg>)', casos, re.S).group(1)
 svg = re.sub(r'\s(role|aria-label)="[^"]*"', "", svg)  # en la imagen no hace falta: el texto alternativo va en og:image:alt
 
 pagina = f"""<!doctype html>

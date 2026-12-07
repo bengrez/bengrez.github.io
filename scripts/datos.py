@@ -25,6 +25,7 @@ import sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 INDEX = os.path.join(RAIZ, "index.html")
+CASOS = os.path.join(RAIZ, "dossier", "casos", "index.html")
 DATOS = os.path.join(RAIZ, "datos", "sitio.json")
 
 # Vocabulario cerrado de estados: clave → (clase CSS del símbolo, texto visible). Las clases son las de index.html (055):
@@ -142,7 +143,7 @@ def tramos(v):
 MARCA = re.compile(r"(<!-- dato:([a-z0-9:-]+) -->)(.*?)(<!-- /dato:\2 -->)", re.S)
 
 
-def aplicar(html, v):
+def aplicar(html, casos, v):
     """Reemplaza el contenido de cada marcador. Falla si falta un marcador, si sobra uno desconocido o si alguno se repite."""
     t = tramos(v)
     vistos = []
@@ -155,6 +156,7 @@ def aplicar(html, v):
         return m.group(1) + t[k] + m.group(4)
 
     nuevo = MARCA.sub(rep, html)
+    casos_nuevos = MARCA.sub(rep, casos)
     faltan = set(t) - set(vistos)
     if faltan:
         raise DatosInvalidos(f"faltan marcadores en index.html: {sorted(faltan)}")
@@ -168,7 +170,7 @@ def aplicar(html, v):
     nuevo, n = re.subn(r"(<!-- fig:chispa -->)\n.*?\n(\s*<!-- /fig:chispa -->)", lambda m: f"{m.group(1)}\n{chispa}\n{m.group(2)}", nuevo, flags=re.S)
     if n != 1:
         raise DatosInvalidos("index.html debe tener exactamente un marcador fig:chispa")
-    return nuevo
+    return nuevo, casos_nuevos
 
 
 def main(argv):
@@ -178,21 +180,26 @@ def main(argv):
     try:
         v = cargar()
         html = open(INDEX, encoding="utf-8").read()
-        nuevo = aplicar(html, v)
+        casos = open(CASOS, encoding="utf-8").read()
+        nuevo, casos_nuevos = aplicar(html, casos, v)
     except (DatosInvalidos, KeyError, json.JSONDecodeError) as e:
         print(f"datos.py: {e}", file=sys.stderr)
         return 2
+    cambios = [(p, antes, despues) for p, antes, despues in (
+        (INDEX, html, nuevo), (CASOS, casos, casos_nuevos)
+    ) if antes != despues]
     if "--pegar" in argv:
-        if nuevo != html:
-            open(INDEX, "w", encoding="utf-8").write(nuevo)
-            print("datos.py: index.html actualizado")
-        else:
-            print("datos.py: index.html ya estaba al día")
+        for pagina, _, despues in cambios:
+            with open(pagina, "w", encoding="utf-8") as archivo:
+                archivo.write(despues)
+            print(f"datos.py: {os.path.relpath(pagina, RAIZ)} actualizado")
+        if not cambios:
+            print("datos.py: las páginas ya estaban al día")
         return 0
-    if nuevo != html:
-        print("datos.py: index.html NO está al día con datos/sitio.json (correr --pegar)")
+    if cambios:
+        print("datos.py: hay páginas desactualizadas (correr --pegar)")
         return 1
-    print("datos.py: datos válidos e index.html al día")
+    print("datos.py: datos válidos y páginas al día")
     return 0
 
 

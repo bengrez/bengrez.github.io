@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dossier · Benjamín Moreira-Grez</title>
+  <meta name="description" content="Trabajos seleccionados de Benjamín Moreira-Grez en industria, investigación y docencia.">
+  <link rel="canonical" href="https://bengrez.github.io/dossier/">
+<script>(function(){var r=document.documentElement,mm=window.matchMedia,cx=navigator.connection;r.classList.add('js');if((mm&&mm('(prefers-reduced-motion: reduce)').matches)||(cx&&cx.saveData))r.classList.add('sin-mov');try{var t=localStorage.getItem('tema');if(t==='dark'||t==='light')r.setAttribute('data-theme',t);if(localStorage.getItem('pausa')==='1')r.setAttribute('data-pausa','')}catch(e){}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+  <link rel="stylesheet" href="/sitio.css">
+</head>
+<body class="pagina-dossier">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="pagina barra-in">
+    <a class="marca" href="/">Benjamín Moreira-Grez</a>
+    <nav class="indice" aria-label="Menú principal">
+      <a class="fijo" href="/dossier/" aria-current="page">Dossier</a>
+      <a href="/#sobre-mi">Sobre mí</a>
+      <a class="fijo" href="/#contacto">Contacto</a>
+    </nav>
+    <button type="button" class="tema" id="tema" hidden><i aria-hidden="true"></i></button>
+  </div>
+</header>
+<main id="contenido" class="pagina">
+  <header class="dossier-intro">
+    <h1>Dossier</h1>
+    <p>Trabajos seleccionados que muestran cómo mido, valido e interpreto datos en distintos ámbitos.</p>
+  </header>
+  <div class="dossier-grid">
+    <article class="dossier-ficha" id="axt" aria-labelledby="titulo-axt">
+      <h2 id="titulo-axt"><span>AXT</span> Integración y validación de datos en R</h2>
+      <dl>
+        <dt>Problema</dt>
+        <dd>El geólogo sénior necesitaba informes a partir de datos de mineralogía automatizada de levantamientos geológicos.</dd>
+        <dt>Mi aporte</dt>
+        <dd>Produje en R informes automáticos con datos de microscopía electrónica de barrido (SEM) y difracción de rayos X (XRD).</dd>
+        <dt>Evidencia</dt>
+        <dd>Importé las exportaciones de mineralogía y confirmé con el geólogo responsable que cubrían las cuatro corrientes esperadas.</dd>
+      </dl>
+    </article>
+    <article class="dossier-ficha" id="andes" aria-labelledby="titulo-andes">
+      <h2 id="titulo-andes"><span>Andes</span> Auditoría de datos de flotas</h2>
+      <dl>
+        <dt>Problema</dt>
+        <dd>Había que reducir el volumen de datos que procesaba la ingesta sin perder registros de la flota.</dd>
+        <dt>Mi aporte</dt>
+        <dd>Comparé los registros recibidos con los almacenados y validé la ingesta incremental.</dd>
+        <dt>Resultado</dt>
+        <dd>La ingesta incremental redujo el volumen procesado sin perder registros en la ventana auditada.</dd>
+      </dl>
+    </article>
+    <article class="dossier-ficha" id="uwa" aria-labelledby="titulo-uwa">
+      <h2 id="titulo-uwa"><span>UWA</span> Restauración ecológica</h2>
+      <dl>
+        <dt>Problema</dt>
+        <dd>¿Se está recuperando el ecosistema o solo mejoró un indicador?</dd>
+        <dt>Mi aporte</dt>
+        <dd>Concebí el estudio de costras biológicas y apoyé su análisis. En otro estudio apoyé el análisis de raíces y revisé el manuscrito.</dd>
+        <dt>Evidencia</dt>
+        <dd>En distintos estudios, los equipos relacionaron comunidades microbianas con propiedades químicas del suelo, midieron la arquitectura de raíces y evaluaron la respuesta de las plantas. En un ensayo, aumentó la respiración del suelo y emergieron menos plántulas.</dd>
+      </dl>
+      <ul class="dossier-fuentes" aria-label="Estudios de restauración ecológica">
+        <li><a href="https://research-repository.uwa.edu.au/en/publications/the-bacterial-microbiome-associated-with-arid-biocrusts-and-the-b/">Costras biológicas y suelo</a></li>
+        <li><a href="https://research-repository.uwa.edu.au/en/publications/compromised-root-development-constrains-the-establishment-potenti/">Desarrollo de raíces</a></li>
+        <li><a href="https://doi.org/10.3389/fmicb.2019.01617">Suelo y respuesta de plantas</a></li>
+      </ul>
+    </article>
+  </div>
+
+  <section class="dossier-explorar" aria-labelledby="titulo-explorar">
+    <h2 id="titulo-explorar">Explorar por ámbito</h2>
+    <nav class="ambitos-enlaces" aria-label="Ámbitos del dossier">
+      <a href="#industria">Industria</a>
+      <a href="#investigacion">Investigación</a>
+      <a href="#docencia">Docencia</a>
+    </nav>
+    <section class="dossier-ambito" id="industria" aria-labelledby="titulo-industria">
+      <h3 id="titulo-industria">Industria</h3>
+      <ul class="dossier-enlaces">
+        <li><a href="/dossier/agentes/">Agentes de IA</a><p>Cómo uso agentes en trabajos aplicados, con revisión de los resultados.</p></li>
+        <li><a href="/dossier/casos/#ingenieria">Simulación de fallas en una flota</a><p>Ejemplo con datos simulados para explorar avisos de falla. La auditoría de ingesta se presenta en la ficha de Andes.</p></li>
+      </ul>
+    </section>
+    <section class="dossier-ambito" id="investigacion" aria-labelledby="titulo-investigacion">
+      <h3 id="titulo-investigacion">Investigación</h3>
+      <ul class="dossier-enlaces">
+        <li><a href="/dossier/casos/#investigacion">Suelos mineros</a><p>Figura, publicaciones y detalle del estudio de rehabilitación en invernadero.</p></li>
+      </ul>
+      <article class="dossier-ert" id="ert" aria-labelledby="titulo-ert">
+        <div>
+          <h4 id="titulo-ert">Tomografía de resistividad eléctrica (ERT)</h4>
+          <p>Trabajé en equipo en visualizaciones 2D y 3D con scripts internos en Python. El ejemplo compara dos macetas y muestra qué información aportan los cortes y cómo se reconstruye el volumen.</p>
+          <p>La parte superior muestra los cortes medidos. El barrido inferior recorre el volumen estimado por interpolación entre cortes.</p>
+        </div>
+        <figure>
+          <video src="/ert-tc.mp4" poster="/ert-tc-poster.webp" width="960" height="1212" controls muted playsinline preload="none" aria-label="Cortes medidos de dos macetas y barrido del volumen interpolado"></video>
+          <figcaption>Visualización de trabajo con mediciones sin publicar, UWA 2020.</figcaption>
+        </figure>
+      </article>
+    </section>
+    <section class="dossier-ambito" id="docencia" aria-labelledby="titulo-docencia">
+      <h3 id="titulo-docencia">Docencia</h3>
+      <ul class="dossier-enlaces">
+        <li><a href="https://bengrez.github.io/aula-herramientas/">Aula Recursos</a><p>Colección de actividades, simulaciones y materiales interactivos de ciencias.</p></li>
+        <li><a href="/dossier/casos/#educacion">Ciencias en un colegio</a><p>Un ejemplo de seguimiento y una selección de recursos de aula.</p></li>
+      </ul>
+    </section>
+  </section>
+</main>
+<footer><div class="pagina">Benjamín Moreira-Grez · Santiago, Chile</div></footer>
+<script src="/sitio.js"></script>
+</body>
+</html>

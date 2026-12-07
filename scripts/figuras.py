@@ -30,6 +30,7 @@ import numpy as np
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 INDEX = os.path.join(os.path.dirname(AQUI), "index.html")
+CASOS = os.path.join(os.path.dirname(AQUI), "dossier", "casos", "index.html")
 VARIANTES = {"w": dict(W=640, H=280, ml=58, mr=14, mt=24, mb=46, tt=14),
              "n": dict(W=400, H=220, ml=50, mr=12, mt=22, mb=44, tt=13)}
 
@@ -488,11 +489,12 @@ def todas():
 def main():
     svgs = todas()
     if "--pegar" in sys.argv:
-        s = open(INDEX, encoding="utf-8").read()
-        for k, v in svgs.items():
-            s, n = re.subn(rf"(<!-- fig:{k} -->)\n.*?\n(\s*<!-- /fig:{k} -->)", lambda m: f"{m.group(1)}\n{v}\n{m.group(2)}", s, flags=re.S)
-            assert n in (0, 1), k   # 068: las figuras que ya no están en la página (sip, citas) se saltan
-        open(INDEX, "w", encoding="utf-8").write(s)
+        for pagina in (INDEX, CASOS):
+            s = open(pagina, encoding="utf-8").read()
+            for k, v in svgs.items():
+                s, n = re.subn(rf"(<!-- fig:{k} -->)\n.*?\n(\s*<!-- /fig:{k} -->)", lambda m: f"{m.group(1)}\n{v}\n{m.group(2)}", s, flags=re.S)
+                assert n in (0, 1), k   # 068: las figuras que ya no están en la página (sip, citas) se saltan
+            open(pagina, "w", encoding="utf-8").write(s)
         print("pegado:", {k: len(v) for k, v in svgs.items()})
     else:
         for k, v in svgs.items():

@@ -7,7 +7,7 @@
 - el estado de cada caso (Data science, Ecología, Docencia) y de cada herramienta enlazada, de un vocabulario cerrado
   (`ESTADOS` en `scripts/datos.py`).
 
-`scripts/datos.py --pegar` los valida y los pega en `index.html`, entre marcadores `<!-- dato:ID -->` y `<!-- /dato:ID -->`
+`scripts/datos.py --pegar` los valida y los pega en `index.html` y `dossier/casos/index.html`, entre marcadores `<!-- dato:ID -->` y `<!-- /dato:ID -->`
 (y en la figura `<!-- fig:chispa -->`, con la misma función de `scripts/figuras.py`). Las cifras quedan en el HTML estático: la
 página no carga datos en tiempo de ejecución y se ve igual sin JavaScript. Fuera de los marcadores, `index.html` se edita a mano
 como siempre; no muevas ni borres un marcador sin cambiar `scripts/datos.py`.

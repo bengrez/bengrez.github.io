@@ -1,10 +1,9 @@
 # Sitio personal — Benjamín Moreira-Grez
 
-Página única, HTML autocontenido (`index.html`): CSS y JS en línea, tipografías desde Google
-Fonts (Bricolage Grotesque, Source Serif 4, IBM Plex Mono), sin otras dependencias ni paso de
-build. Desde la 014 las tres figuras son SVG en línea, un panel por caso, generadas con
-`scripts/figuras.py` y trazadas al entrar a cada sección (ver «Las figuras»). Pensada para GitHub Pages u
-hosting estático equivalente.
+Sitio estático, con portada en `index.html`, destacados en `dossier/index.html` y los casos
+ampliados en `dossier/casos/index.html`. Las tres páginas comparten `sitio.css` y `sitio.js`.
+Las figuras grandes son SVG en línea, generadas con `scripts/figuras.py` y trazadas al entrar
+a cada sección de casos. Sin paso de compilación.
 
 Contexto del proyecto, guía normativa y guardrails (privacidad, no nombrar cliente ni colegio,
 DOI verificados) en `~/LLM-context/Personal/sitio-personal/`.
@@ -32,7 +31,7 @@ y Salud (borrado del hub) se reemplaza por **El cerro vivo**; el marcador de est
 ## Datos al día con el estado real (rama `feat/sync-vault`, 2026-11-25)
 
 Las cifras de Google Scholar y el estado de cada caso y herramienta viven en `datos/sitio.json`; `scripts/datos.py --pegar` los
-valida y los pega en `index.html` entre marcadores `<!-- dato:ID -->` (ver `datos/LEEME.md`). La miniatura de citas por año
+valida y los pega en la portada y los casos ampliados entre marcadores `<!-- dato:ID -->` (ver `datos/LEEME.md`). La miniatura de citas por año
 (`scripts/figuras.py`, `chispa_citas`) lee los mismos datos. Una sincronización mensual, fuera de este repo, actualiza ese archivo
 desde las fuentes y publica sólo si pasa su compuerta. La revisión del sitio contra el estado real de los proyectos, con lo que se
 corrigió y lo que quedó como pregunta, está en `INFORME-sync.md`.
@@ -209,7 +208,7 @@ detalle por elementos**, de más a menos, en el orden de la página:
   (el ensayo en que cae, en burdeos, «tema nuevo»).
 
 - **Generación**: `python3 scripts/figuras.py --pegar` (numpy; semilla fija) escribe las seis SVG entre los
-  marcadores `<!-- fig:ds -->`, `<!-- fig:ec -->` y `<!-- fig:do -->` de `index.html`: dos variantes por
+  marcadores `<!-- fig:ds -->`, `<!-- fig:ec -->` y `<!-- fig:edu -->` de `dossier/casos/index.html`: dos variantes por
   figura, `.w` (viewBox 640 × 280, desde 900 px) y `.n` (400 × 220, celular y tablet; la que no corresponde
   va con `display:none`). Las SVG no llevan colores: usan clases (`eje`, `tick`, `titulo`, `banda`, `ref`,
   `linea a|b|ink`, `pt a|b`, `alerta`, `acento`, `leyenda`, `sello`) que el CSS pinta con las variables del

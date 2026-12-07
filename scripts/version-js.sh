@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# version-js.sh — minifica quimiotaxis.js y empuje.js (056) en quimiotaxis.min.js y empuje.min.js, que son los que carga index.html, y pone en
-# index.html el hash de cada .min.js como ?v=…, para que cada publicación obligue a los navegadores a bajar el script nuevo (GitHub Pages lo cachea
+# version-js.sh — minifica quimiotaxis.js y empuje.js (056) en quimiotaxis.min.js y empuje.min.js, que son los que carga sitio.js, y pone en
+# sitio.js el hash de cada .min.js como ?v=…, para que cada publicación obligue a los navegadores a bajar el script nuevo (GitHub Pages lo cachea
 # 10 min). Correr antes de cada commit que cambie uno de los dos scripts. Los .js sin .min son la fuente legible: se editan ésos, nunca los .min.js.
 # Necesita Node ≥ 18 (npx baja esbuild 0.24.2 la primera vez).
 set -euo pipefail
@@ -11,8 +11,8 @@ for f in quimiotaxis empuje; do
     --outfile="$f.min.js"
 done
 h=$(sha256sum quimiotaxis.min.js | cut -c1-10)
-sed -i -E "s#s\.src='quimiotaxis(\.min)?\.js(\?v=[0-9a-f]+)?'#s.src='quimiotaxis.min.js?v=$h'#" index.html
-grep -q "quimiotaxis.min.js?v=$h" index.html && echo "index.html → quimiotaxis.min.js?v=$h"
+sed -i -E "s#s\.src='/quimiotaxis(\.min)?\.js(\?v=[0-9a-f]+)?'#s.src='/quimiotaxis.min.js?v=$h'#" sitio.js
+grep -q "quimiotaxis.min.js?v=$h" sitio.js && echo "sitio.js → quimiotaxis.min.js?v=$h"
 h2=$(sha256sum empuje.min.js | cut -c1-10)
-sed -i -E "s#e\.src='empuje(\.min)?\.js(\?v=[0-9a-f]+)?'#e.src='empuje.min.js?v=$h2'#" index.html
-grep -q "empuje.min.js?v=$h2" index.html && echo "index.html → empuje.min.js?v=$h2"
+sed -i -E "s#e\.src='/empuje(\.min)?\.js(\?v=[0-9a-f]+)?'#e.src='/empuje.min.js?v=$h2'#" sitio.js
+grep -q "empuje.min.js?v=$h2" sitio.js && echo "sitio.js → empuje.min.js?v=$h2"
