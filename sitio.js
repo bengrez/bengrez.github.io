@@ -164,7 +164,7 @@ var portada=(function(){
   try{
     var mm=window.matchMedia; if(!mm||!mm('(pointer: fine)').matches||window.innerWidth<1024||mm('(prefers-reduced-motion: reduce)').matches) return;
     var cx=navigator.connection; if(cx&&cx.saveData) return;
-    function cargar(){ if(!document.querySelector('.hero')) return; var s=document.createElement('script'); s.src='/quimiotaxis.min.js?v=5c5daa5ef0'; s.async=true; s.onload=function(){ var e=document.createElement('script'); e.src='/empuje.min.js?v=a83003fa8d'; e.async=true; document.head.appendChild(e); }; document.head.appendChild(s); }   /* 056: se carga el .min.js que genera scripts/version-js.sh (la fuente legible es quimiotaxis.js). 063: empuje.js es nuevo y no usa Pretext: aparta palabras sueltas del cuerpo del nematodo, sin rehacer el párrafo */
+    function cargar(){ if(!document.querySelector('.hero')) return; var s=document.createElement('script'); s.src='/quimiotaxis.min.js?v=ec5f095658'; s.async=true; s.onload=function(){ var e=document.createElement('script'); e.src='/empuje.min.js?v=a83003fa8d'; e.async=true; document.head.appendChild(e); }; document.head.appendChild(s); }   /* 056: se carga el .min.js que genera scripts/version-js.sh (la fuente legible es quimiotaxis.js). 063: empuje.js es nuevo y no usa Pretext: aparta palabras sueltas del cuerpo del nematodo, sin rehacer el párrafo */
     if(document.readyState==='complete') cargar(); else window.addEventListener('load',function(){ setTimeout(cargar,300); });
   }catch(e){}
 })();
@@ -210,4 +210,20 @@ var portada=(function(){
     b.addEventListener('click',function(){ var a=!it.classList.contains('rec-abierto'); it.classList.toggle('rec-abierto',a); b.setAttribute('aria-expanded',a?'true':'false'); });
   });
   ruta.classList.add('rec-js');
+})();
+
+(function () {
+  const menu = document.querySelector('.menu-explorar');
+  if (!menu) return;
+  document.addEventListener('click', (event) => {
+    if (menu.open && (!menu.contains(event.target) || event.target.closest('.menu-explorar a'))) {
+      menu.open = false;
+    }
+  });
+  menu.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !menu.open) return;
+    event.preventDefault();
+    menu.open = false;
+    menu.querySelector('summary').focus();
+  });
 })();

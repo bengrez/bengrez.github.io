@@ -34,6 +34,16 @@
     <nav class="indice" aria-label="Menú principal">
       <a class="entrada-dossier" href="/dossier/">Dossier</a>
       <a href="#sobre-mi">Sobre mí</a>
+      <details class="menu-explorar">
+        <summary>Explorar</summary>
+        <ul>
+          <li><a href="#ingenieria">Industria</a></li>
+          <li><a href="#investigacion">Investigación</a></li>
+          <li><a href="#educacion">Docencia</a></li>
+          <li><a href="/dossier/agentes/">Agentes de IA</a></li>
+          <li><a href="https://bengrez.github.io/aula-herramientas/">Aula Recursos</a></li>
+        </ul>
+      </details>
       <a class="fijo" href="#contacto">Contacto</a>
     </nav>
     <button type="button" class="pausa" id="pausa" aria-label="Pausar animación" aria-pressed="false" hidden><i aria-hidden="true"></i></button>
@@ -46,17 +56,14 @@
 <div class="portada">
 <div class="hero pagina">
   <div class="cumbre" role="img" aria-label="Benjamín Moreira-Grez de pie en la cumbre rocosa de un cerro, con nieve y cordillera al fondo."></div>
-  <p class="lugar">Santiago, Chile</p>
+  <p class="lugar">Benjamín Moreira-Grez</p>
   <h1>Ecólogo microbiano. Hoy trabajo con datos.</h1>
-  <p class="lede">Diseño cómo medir, verifico qué dicen los datos e interpreto sus límites. Aplico ese criterio en investigación, industria y docencia.</p>
+  <p class="lede">Soy biólogo y PhD en Environmental Geosciences. He trabajado con datos de suelos y plantas, con telemetría de flotas y en el aula de clases. En cada ámbito defino qué medir, valido los datos e interpreto sus límites. <span class="frase-agentes"><span>También desarrollo</span> <span>software con</span> <span>agentes de IA</span> <span>para entornos</span> <span>de producción.</span></span></p>
   <p class="acciones">
     <a class="btn sec" href="mailto:benja.moreira.grez@gmail.com">Contáctame</a>
     <a class="btn" href="/dossier/">Ver dossier</a>
   </p>
 </div>
-</div>
-<div class="pagina bio-bloque">
-  <p class="lede bio">Soy biólogo y doctor en ecología microbiana. He trabajado con datos de suelos y plantas, telemetría de flotas y datos de aula.</p>
 </div>
 
 <section class="seccion fuera" id="sobre-mi" aria-labelledby="h-sobre">
@@ -134,7 +141,6 @@
 
 </main>
 <footer><div class="pagina">Santiago, Chile. Métricas de citación de Google Scholar al <!-- dato:fecha-scholar -->25 de noviembre de 2026<!-- /dato:fecha-scholar -->. El fondo es una simulación.</div></footer>
-<p class="fondo-nota" tabindex="0">Fondo: simulación de microorganismos del suelo junto a una raíz. No es una micrografía.</p>
 
 <script src="/sitio.js"></script>
 </body>

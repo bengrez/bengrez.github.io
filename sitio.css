@@ -79,6 +79,32 @@ h1{font-size:calc(clamp(2.3rem,2.5vw + 1rem,3.6rem)*(1 - var(--k)) + clamp(1.75r
 .lede{font-size:clamp(1.12rem,.5vw + 1rem,1.32rem);line-height:1.5;max-width:35em;margin-top:calc(clamp(1.25rem,3vw,2rem)*(1 - var(--k)) + .9rem*var(--k))}
 /* 053: empuje.js reacomoda las líneas de este párrafo alrededor del C. elegans que lo cruza: el texto real no se toca; mientras dura el empuje se pinta encima una copia por líneas (.emp, decorativa y sin selección) y el original se hace transparente. */
 .hero .lede{position:relative}
+.frase-agentes{display:none}
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .frase-agentes{display:inline}
+  .frase-agentes>span:nth-child(1){--paso:0}
+  .frase-agentes>span:nth-child(2){--paso:1}
+  .frase-agentes>span:nth-child(3){--paso:2}
+  .frase-agentes>span:nth-child(4){--paso:3}
+  .frase-agentes>span:nth-child(5){--paso:4}
+  .frase-agentes>span{
+    --desfase:calc((4 - var(--paso)) * .045s);
+    --estela-fin:calc(var(--estela-retencion) + var(--estela-fundido));
+    --vapor-duracion:calc(var(--estela-fundido) - var(--desfase));
+    --vapor-inicio:calc(var(--estela-retencion) + var(--desfase));
+    display:inline-block;opacity:0;filter:blur(.32em);transform:translateY(-.48em);
+    mask:linear-gradient(90deg,#000 55%,transparent) left center / 0% 100% no-repeat;
+    transition:opacity var(--estela-fundido) cubic-bezier(.333333,0,.666667,1) var(--estela-retencion),
+      filter var(--vapor-duracion) ease-out var(--vapor-inicio),
+      transform var(--vapor-duracion) ease-out var(--vapor-inicio),mask-size 0s var(--estela-fin);
+  }
+  .fondo-vivo:not([data-pausa]) .portada:hover:not(:has(:is(.lugar,h1,.lede,.acciones a,.cumbre):hover)) .frase-agentes>span{
+    --retardo:calc(var(--paso) * .2s);
+    opacity:1;filter:none;transform:none;mask-size:190% 100%;
+    transition:opacity .85s ease-in-out var(--retardo),filter .32s ease-out var(--retardo),
+      transform .3s ease-out var(--retardo),mask-size 1.05s ease-in-out var(--retardo);
+  }
+}
 /* 065: retrato en la portada. Una sola foto por tema (--foto: en color para el claro, en blanco y negro para el oscuro), puesta como fondo CSS: el navegador baja sólo la del tema activo, también al cambiar
    de tema con el botón. En celular va arriba (--foto-m, 3:2) y el título debajo. Desde 900 px es una foto apaisada del alto de la portada, alineada a la derecha de la columna, con Benjamin a la derecha;
    hacia la izquierda una máscara la desvanece, de modo que las montañas se funden con el texto (render pedido por Benjamin con una captura, 2026-11-23; antes fue un recorte vertical y, antes, una
@@ -103,7 +129,6 @@ h1{font-size:calc(clamp(2.3rem,2.5vw + 1rem,3.6rem)*(1 - var(--k)) + clamp(1.75r
 .btn.sec{background:none;color:var(--ink)}
 .hero .btn.sec{border-color:var(--rule-strong)}
 .ert{margin-block:1.5rem}.ert video{display:block;width:100%;max-width:34rem;height:auto;background:#141312}.ert figcaption{margin-top:.5rem}
-.bio-bloque .bio{margin-top:2.5rem;max-width:38rem}   /* 3-dic: texto que describe a Benjamin, entre «Escríbeme» y la línea de tiempo */
 .acciones .ent{align-self:center;display:inline-block;padding-block:.7rem;color:var(--ink);text-decoration-color:var(--accent);line-height:1.2}   /* 093: las dos entradas del dossier (agentes de IA y el hub) van como enlaces de texto junto al único botón */
 .btn:hover{text-decoration:underline;text-decoration-thickness:1px}
 
@@ -593,18 +618,22 @@ html:not(.fondo-vivo) body::after{content:"";position:fixed;inset:0;z-index:40;p
 @media (min-resolution:1.5dppx){html:not(.fondo-vivo) body::after{background-size:64px 64px}}
 @media print{html:not(.fondo-vivo) body::after{display:none}}
 
-.fondo-nota{display:none;position:fixed;left:.9rem;bottom:.7rem;z-index:1;width:11.5rem;margin:0;font:.7rem/1.45 var(--mono);color:var(--muted);opacity:.45;transition:opacity .2s ease;cursor:default}
-.fondo-nota:hover,.fondo-nota:focus,.fondo-nota:focus-visible{opacity:1;color:var(--ink)}   /* 064: el rótulo queda tenue en reposo y se resalta con el mouse encima o con el foco del teclado */
-.fondo-nota:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-@media (prefers-reduced-motion:reduce){.fondo-nota{transition:none}}
 /* 064: la barra superior se funde con el fondo vivo. Su fondo sigue siendo opaco (el texto de la página pasa por debajo al desplazar), pero quimiotaxis.js la trata como un bloque más: alrededor queda el mismo
    espacio quieto con caída suave, así que su rectángulo ya no se ve contra la animación. Abajo, una franja que se desvanece para que el texto que sube no se corte en seco. */
 .velo-js .barra-in{position:relative}
 .velo-js .barra-in::after{content:"";position:absolute;left:var(--gutter);right:var(--gutter);top:100%;height:1rem;background:linear-gradient(to bottom,var(--bg),transparent);pointer-events:none}
-@media (min-width:1440px){.fondo-vivo .fondo-nota{display:block}}
 
 /* Portada abreviada y dossier */
 .indice .entrada-dossier{font-weight:700;color:var(--accent-ink)}
+.menu-explorar{position:relative}
+.menu-explorar summary{display:flex;align-items:center;gap:.45rem;cursor:pointer;padding-block:.75rem;list-style:none}
+.menu-explorar summary::-webkit-details-marker{display:none}
+.menu-explorar summary::after{content:"";width:.42rem;height:.42rem;margin-top:-.2rem;border-right:1px solid;border-bottom:1px solid;transform:rotate(45deg)}
+.menu-explorar[open] summary::after{margin-top:.2rem;transform:rotate(225deg)}
+.menu-explorar ul{position:absolute;top:100%;right:0;min-width:11.5rem;margin:0;padding:.25rem;list-style:none;background:var(--bg);border:1px solid var(--rule);box-shadow:0 .45rem 1.25rem #0002}
+.menu-explorar a{display:block;padding:.48rem .7rem}
+.menu-explorar a:hover,.menu-explorar a:focus-visible{background:var(--surface)}
+@media(max-width:899px){.menu-explorar{display:none}}
 .ambitos-portada{display:grid;gap:1rem;margin:0}
 .ambitos-portada div{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:.25rem 1rem;border-top:1px solid var(--rule);padding-top:.65rem}
 .ambitos-portada dt{font-family:var(--display);font-weight:600}
@@ -618,7 +647,24 @@ html:not(.fondo-vivo) body::after{content:"";position:fixed;inset:0;z-index:40;p
 .dossier-intro .kicker{margin-bottom:.65rem}
 .pagina-dossier .indice [aria-current]{font-weight:700;color:var(--accent-ink)}
 .dossier-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:stretch}
-.dossier-ficha{border:1px solid var(--rule);border-top:2px solid var(--accent);padding:clamp(.9rem,1.6vw,1.45rem);background:var(--surface)}
+.dossier-ficha{border:1px solid var(--rule);border-top:2px solid var(--accent);border-radius:7px;padding:clamp(.9rem,1.6vw,1.45rem);background:var(--surface)}
+.dossier-doodle{display:none}
+@media(min-width:841px){
+  .dossier-ficha{
+    --doodle-ink:var(--ink);
+    --doodle-accent-1:#9d5e46;
+    --doodle-accent-2:#637554;
+    border-top-color:var(--doodle-accent-1);
+  }
+  :root[data-theme="dark"] .dossier-ficha{--doodle-accent-1:#d78d71;--doodle-accent-2:#9ba88a}
+  @media(prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .dossier-ficha{--doodle-accent-1:#d78d71;--doodle-accent-2:#9ba88a}
+  }
+  .dossier-doodle{display:block;width:min(100%,220px);height:108px;margin:0 auto 1rem;opacity:.9}
+  #axt .dossier-doodle{width:min(100%,212px)}
+  #andes .dossier-doodle ellipse{opacity:.68}
+  #uwa .dossier-doodle{width:min(100%,234px);opacity:1}
+}
 .dossier-ficha h2{font-size:clamp(1.25rem,1.7vw,1.65rem);line-height:1.13;margin:0 0 1.05rem;min-height:3.55em;text-wrap:balance}
 .dossier-ficha h2 span{display:block;font:500 .79rem/1.2 var(--mono);letter-spacing:.035em;color:var(--accent-ink);margin:0 0 .45rem}
 .dossier-ficha dl{margin:0}

@@ -786,6 +786,8 @@
     velo.cx.putImageData(velo.im,0,0); velo.t=performance.now(); velo.n++; velo.ms+=(velo.t-t0-velo.ms)*(velo.n<20?1/velo.n:.05);
   }
   function luzCrear(){ // dos tapas: la del fondo (encima del canvas de las bacterias) y la de la raíz (debajo de él, encima del canvas de la raíz); cada una es un div fijo con un canvas de baja resolución
+    raiz.style.setProperty('--estela-retencion', LUZ_RET+'s');
+    raiz.style.setProperty('--estela-fundido', LUZ_CAE+'s');
     var L={cv:[],cx:[],im:[],caja:null,caja2:null}, k, c, d;
     for(k=0;k<2;k++){ d=document.createElement('div'); d.setAttribute('aria-hidden','true'); d.style.cssText='position:fixed;inset:0;z-index:-1;pointer-events:none;display:block;overflow:hidden';
       c=document.createElement('canvas'); c.style.cssText='position:absolute;left:0;top:0;pointer-events:none;image-rendering:auto'; d.appendChild(c); L.cv.push(c); L.cx.push(c.getContext('2d')); if(k) L.caja2=d; else L.caja=d; }
