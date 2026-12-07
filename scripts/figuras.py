@@ -18,7 +18,7 @@ fondo en los dos temas. Los trazos llevan pathLength="1" para que el CSS los dib
 salen en dos variantes, `w` (escritorio, viewBox 640 × 280) y `n` (celular, 400 × 220). Lo simulado usa semilla fija.
 
     python3 scripts/figuras.py            # imprime los bloques, rotulados, para pegar en index.html
-    python3 scripts/figuras.py --pegar    # los pega en index.html entre <!-- fig:ID --> y <!-- /fig:ID -->
+    python3 scripts/figuras.py --pegar    # actualiza los bloques <!-- fig:ID --> en las páginas del sitio
 """
 import json
 import math
@@ -30,6 +30,7 @@ import numpy as np
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 INDEX = os.path.join(os.path.dirname(AQUI), "index.html")
+DOSSIER = os.path.join(os.path.dirname(AQUI), "dossier", "index.html")
 CASOS = os.path.join(os.path.dirname(AQUI), "dossier", "casos", "index.html")
 VARIANTES = {"w": dict(W=640, H=280, ml=58, mr=14, mt=24, mb=46, tt=14),
              "n": dict(W=400, H=220, ml=50, mr=12, mt=22, mb=44, tt=13)}
@@ -480,6 +481,7 @@ def todas():
     out = {}
     for nombre, fn in (("ds", figura_ds), ("ec", figura_ec), ("edu", figura_edu)):
         out[nombre] = "\n".join(fn(v) for v in ("w", "n"))
+    out["ec-compacta"] = figura_ec("n")
     out["chispa"] = chispa_citas()
     out["sip"] = figura_sip()
     out["citas"] = figura_citas()
@@ -489,7 +491,7 @@ def todas():
 def main():
     svgs = todas()
     if "--pegar" in sys.argv:
-        for pagina in (INDEX, CASOS):
+        for pagina in (INDEX, DOSSIER, CASOS):
             s = open(pagina, encoding="utf-8").read()
             for k, v in svgs.items():
                 s, n = re.subn(rf"(<!-- fig:{k} -->)\n.*?\n(\s*<!-- /fig:{k} -->)", lambda m: f"{m.group(1)}\n{v}\n{m.group(2)}", s, flags=re.S)
