@@ -101,6 +101,7 @@ h1{font-size:calc(clamp(2.3rem,2.5vw + 1rem,3.6rem)*(1 - var(--k)) + clamp(1.75r
 .acciones{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:calc(clamp(1.25rem,3vw,1.9rem)*(1 - var(--k)) + .9rem*var(--k));font-family:var(--display)}
 .btn{display:inline-block;padding:.7rem 1.15rem;border:1px solid var(--ink);border-radius:2px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;line-height:1.2}
 .btn.sec{background:none;color:var(--ink)}
+.hero .btn.sec{border-color:var(--rule-strong)}
 .ert{margin-block:1.5rem}.ert video{display:block;width:100%;max-width:34rem;height:auto;background:#141312}.ert figcaption{margin-top:.5rem}
 .bio-bloque .bio{margin-top:2.5rem;max-width:38rem}   /* 3-dic: texto que describe a Benjamin, entre «Escríbeme» y la línea de tiempo */
 .acciones .ent{align-self:center;display:inline-block;padding-block:.7rem;color:var(--ink);text-decoration-color:var(--accent);line-height:1.2}   /* 093: las dos entradas del dossier (agentes de IA y el hub) van como enlaces de texto junto al único botón */
